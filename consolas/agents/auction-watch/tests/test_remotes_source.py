@@ -327,6 +327,33 @@ class RemotesSourceTests(unittest.TestCase):
         self.assertEqual(result.lots, [])
         self.assertEqual(result.errors, ["feed: RSS de Remotes sin canal"])
 
+    def test_unescaped_ampersand_in_feed_is_tolerated(self) -> None:
+        # Seen live on 2026-12-08: Remotes published "SanDonato & Russo" as is.
+        marker = b"<description>Libres 1671 Esquina Terra, Montevideo</description>"
+        self.assertIn(marker, self.feed)
+        feed = self.feed.replace(
+            marker,
+            b"<description>SanDonato & Russo &amp; Cia &#38; &#x26;</description>",
+            1,
+        )
+        session = FakeSession({FEED_URL: FakeResponse(feed)})
+
+        result = RemotesSource().collect(session)
+        _, baseline, _, _ = self.collect()
+
+        self.assertEqual(result.errors, [])
+        self.assertEqual(len(result.groups), len(baseline.groups))
+        self.assertEqual(len(result.lots), len(baseline.lots))
+
+    def test_feed_still_invalid_after_ampersand_repair_is_rejected(self) -> None:
+        feed = b'<?xml version="1.0"?><rss><channel><item>A & B</channel></rss>'
+        session = FakeSession({FEED_URL: FakeResponse(feed)})
+
+        result = RemotesSource().collect(session)
+
+        self.assertEqual(result.groups, [])
+        self.assertEqual(result.errors, ["feed: RSS de Remotes inválido"])
+
     def test_locale_number_parser(self) -> None:
         cases = {
             "$ 1.234,50": 1234.5,

@@ -41,6 +41,12 @@ _MAX_METADATA_HEAD_BYTES = 12 * 1024 * 1024
 _GROUP_ID_RE = re.compile(r"/participar/remate/([^/?#]+)", re.IGNORECASE)
 _SAFE_GROUP_ID_RE = re.compile(r"^[A-Za-z0-9._~-]+$")
 _ITEM_ID_RE = re.compile(r"/files/items/(\d+)/", re.IGNORECASE)
+# An "&" that does not start a character or entity reference. Remotes copies
+# auction titles and descriptions into the feed without escaping them, so one
+# "SanDonato & Russo" made the whole document unparseable.
+_BARE_AMPERSAND_RE = re.compile(
+    rb"&(?!(?:[A-Za-z][A-Za-z0-9._-]*|#[0-9]+|#[xX][0-9A-Fa-f]+);)"
+)
 _COMMISSION_RE = re.compile(
     r"comisi[oó]n[^0-9%]{0,60}([0-9]+(?:[.,][0-9]+)?)\s*%",
     re.IGNORECASE,
@@ -207,7 +213,15 @@ def _parse_feed(payload: bytes | str) -> tuple[list[AuctionGroup], list[AuctionL
     try:
         root = ElementTree.fromstring(xml_payload)
     except ElementTree.ParseError as exc:
-        raise ValueError("RSS de Remotes inválido") from exc
+        # Repair only the unescaped "&" Remotes is known to publish, and only
+        # after a strict parse failed. Any other defect still rejects the feed.
+        repaired = _BARE_AMPERSAND_RE.sub(b"&amp;", xml_payload)
+        if repaired == xml_payload:
+            raise ValueError("RSS de Remotes inválido") from exc
+        try:
+            root = ElementTree.fromstring(repaired)
+        except ElementTree.ParseError as retry_exc:
+            raise ValueError("RSS de Remotes inválido") from retry_exc
 
     channel = next((node for node in root.iter() if _local_name(node.tag) == "channel"), None)
     if channel is None:
