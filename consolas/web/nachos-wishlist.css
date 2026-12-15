@@ -105,7 +105,7 @@
 /* --- Secciones plegables ----------------------------------------------------
    Juegos, Colecciones, Consolas y Controles arrancan plegados: la página entra
    en una pantalla y cada resumen dice qué hay adentro (cuántos, cuánto sale,
-   una tira de tapas). Se despliega de a una, y adentro cada deseo también. */
+   las tapas). Se despliega de a una, y adentro cada deseo también. */
 
 .nw-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 26px 0 0; }
 .nw-toolbar .nw-filters { margin: 0; }
@@ -169,6 +169,74 @@
 }
 .nw-strip-img + .nw-strip-img { margin-left: -8px; }
 .nw-strip-more { margin-left: 6px; font: 500 0.8rem "Inter", sans-serif; color: var(--muted); }
+
+/* --- Secciones como tarjetas --------------------------------------------------
+   Plegadas, las secciones son tarjetas cuadradas lado a lado: arriba un mosaico
+   con las tapas (la misma tira, dispuesta en 3 × 2) y abajo el nombre y el
+   resumen. La que se abre ocupa todo el ancho y vuelve a la fila con la tira;
+   `dense` hace que las demás tarjetas rellenen el hueco que deja. */
+
+.nw-sections { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-flow: row dense; gap: 14px; }
+.nw-section[open] { grid-column: 1 / -1; }
+.nw-section:not([open]) { transition: border-color 0.15s ease, transform 0.15s ease; }
+.nw-section:not([open]):hover { border-color: var(--line-strong); transform: translateY(-2px); }
+.nw-section:not([open]) > .nw-section-summary {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 12px;
+  padding: 12px 12px 16px;
+}
+.nw-section:not([open]) > .nw-section-summary::before { display: none; }
+.nw-section:not([open]) .nw-section-main { padding: 0 4px; }
+.nw-section:not([open]) .nw-strip {
+  order: -1;
+  flex: none;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  padding: 0;
+  aspect-ratio: 3 / 2;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.nw-section:not([open]) .nw-strip-img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+/* Las fotos de consolas y controles traen su fondo: mejor enteras que recortadas. */
+.nw-section.is-consoles:not([open]) .nw-strip-img,
+.nw-section.is-accessories:not([open]) .nw-strip-img { object-fit: contain; background: #fff; }
+.nw-section:not([open]) .nw-strip-more {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  margin: 0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(14, 15, 18, 0.82);
+  color: var(--ink);
+}
+/* Sin tapas (Colecciones vacía) la tarjeta igual guarda el lugar del mosaico. */
+.nw-section:not([open]) > .nw-section-summary:not(:has(.nw-strip))::after {
+  content: "";
+  order: -1;
+  aspect-ratio: 3 / 2;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+@media (max-width: 1000px) {
+  .nw-sections { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
 /* --- Deseos ----------------------------------------------------------------- */
 

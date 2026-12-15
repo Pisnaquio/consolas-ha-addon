@@ -3,7 +3,7 @@
 FROM ghcr.io/home-assistant/base:latest
 
 ARG BUILD_ARCH=amd64
-ARG BUILD_VERSION=0.1.104
+ARG BUILD_VERSION=0.1.105
 
 LABEL \
   io.hass.name="Consolas" \
