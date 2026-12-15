@@ -773,6 +773,892 @@
           "lastVerified": "2026-09-11"
         }
       ]
+    },
+    "grand-theft-auto": {
+      "id": "grand-theft-auto",
+      "name": "Grand Theft Auto",
+      "summary": "De Liberty City a Leonida: la saga completa de Grand Theft Auto en sus tres universos (2D, 3D y HD), con sus originales, ports, remasters, compilaciones y ediciones de colección.",
+      "eras": [
+        {
+          "id": "2d",
+          "label": "Universo 2D"
+        },
+        {
+          "id": "3d",
+          "label": "Universo 3D"
+        },
+        {
+          "id": "hd",
+          "label": "Universo HD"
+        }
+      ],
+      "works": [
+        {
+          "id": "gta-1997",
+          "title": "Grand Theft Auto",
+          "era": "2d",
+          "year": 1997,
+          "workStatus": "released",
+          "originalPlatformId": null,
+          "notes": "Salió primero en PC; la primera versión de consola que sigue el tracker es la de PlayStation."
+        },
+        {
+          "id": "london-1969-1999",
+          "title": "Grand Theft Auto: London 1969",
+          "era": "2d",
+          "year": 1999,
+          "workStatus": "released",
+          "originalPlatformId": null,
+          "notes": "Mission pack del primer GTA. En PC necesitaba el juego original; en PlayStation salió como disco independiente."
+        },
+        {
+          "id": "gta-2-1999",
+          "title": "Grand Theft Auto 2",
+          "era": "2d",
+          "year": 1999,
+          "workStatus": "released",
+          "originalPlatformId": null,
+          "notes": "Salió primero en PC; la primera versión de consola que sigue el tracker es la de PlayStation."
+        },
+        {
+          "id": "gta-3-2001",
+          "title": "Grand Theft Auto III",
+          "era": "3d",
+          "year": 2001,
+          "workStatus": "released",
+          "originalPlatformId": "ps2"
+        },
+        {
+          "id": "vice-city-2002",
+          "title": "Grand Theft Auto: Vice City",
+          "era": "3d",
+          "year": 2002,
+          "workStatus": "released",
+          "originalPlatformId": "ps2"
+        },
+        {
+          "id": "san-andreas-2004",
+          "title": "Grand Theft Auto: San Andreas",
+          "era": "3d",
+          "year": 2004,
+          "workStatus": "released",
+          "originalPlatformId": "ps2"
+        },
+        {
+          "id": "advance-2004",
+          "title": "Grand Theft Auto Advance",
+          "era": "3d",
+          "year": 2004,
+          "workStatus": "released",
+          "originalPlatformId": "gba-sp",
+          "notes": "Precuela de GTA III hecha para Game Boy Advance, con vista cenital."
+        },
+        {
+          "id": "liberty-city-stories-2005",
+          "title": "Grand Theft Auto: Liberty City Stories",
+          "era": "3d",
+          "year": 2005,
+          "workStatus": "released",
+          "originalPlatformId": "psp"
+        },
+        {
+          "id": "vice-city-stories-2006",
+          "title": "Grand Theft Auto: Vice City Stories",
+          "era": "3d",
+          "year": 2006,
+          "workStatus": "released",
+          "originalPlatformId": "psp"
+        },
+        {
+          "id": "gta-4-2008",
+          "title": "Grand Theft Auto IV",
+          "era": "hd",
+          "year": 2008,
+          "workStatus": "released",
+          "originalPlatformId": "xbox-360-e",
+          "notes": "Salió el mismo día en PS3 y Xbox 360."
+        },
+        {
+          "id": "episodes-from-liberty-city-2009",
+          "title": "Grand Theft Auto: Episodes from Liberty City",
+          "era": "hd",
+          "year": 2009,
+          "workStatus": "released",
+          "originalPlatformId": "xbox-360-e",
+          "notes": "Los dos episodios de GTA IV, The Lost and Damned y The Ballad of Gay Tony. Primero salieron como descarga exclusiva de Xbox 360; en disco sólo existen juntos."
+        },
+        {
+          "id": "chinatown-wars-2009",
+          "title": "Grand Theft Auto: Chinatown Wars",
+          "era": "hd",
+          "year": 2009,
+          "workStatus": "released",
+          "originalPlatformId": "ds-lite"
+        },
+        {
+          "id": "gta-5-2013",
+          "title": "Grand Theft Auto V",
+          "era": "hd",
+          "year": 2013,
+          "workStatus": "released",
+          "originalPlatformId": "ps3",
+          "notes": "Salió el mismo día en PS3 y Xbox 360. Incluye GTA Online."
+        },
+        {
+          "id": "gta-6-2026",
+          "title": "Grand Theft Auto VI",
+          "era": "hd",
+          "year": 2026,
+          "workStatus": "released",
+          "originalPlatformId": "ps5",
+          "notes": "Salió el 19 de noviembre de 2026 en PS5 y Xbox Series X|S.",
+          "sourceUrl": "https://www.rockstargames.com/newswire/article/ak3ak31a49a221/grand-theft-auto-vi-is-now-set-to-launch-november-19-2026",
+          "lastVerified": "2026-12-15"
+        }
+      ],
+      "historical": [
+        {
+          "id": "london-1961",
+          "title": "Grand Theft Auto: London 1961",
+          "type": "historical",
+          "platformLabel": "PC (descarga gratuita)",
+          "year": 1999,
+          "note": "Expansión gratuita de London 1969, sólo para PC. Nunca tuvo edición física."
+        },
+        {
+          "id": "gta-online",
+          "title": "Grand Theft Auto Online",
+          "type": "historical",
+          "platformLabel": "Online",
+          "year": 2013,
+          "note": "El modo online de GTA V. Viene con los discos de V y desde 2022 también se vende suelto en digital: no es una pieza física aparte."
+        }
+      ],
+      "releases": [
+        {
+          "id": "gta-1998-ps1-na",
+          "title": "Grand Theft Auto",
+          "workIds": [
+            "gta-1997"
+          ],
+          "platformId": "ps1",
+          "releaseType": "port",
+          "deliveryByComponent": [
+            "disc"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "discCount": 1,
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 1998,
+          "isPrimaryPhysicalTarget": true
+        },
+        {
+          "id": "gta-1999-gbc",
+          "title": "Grand Theft Auto",
+          "workIds": [
+            "gta-1997"
+          ],
+          "platformId": "gb-color",
+          "releaseType": "port",
+          "deliveryByComponent": [
+            "cartridge"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 1999,
+          "isPrimaryPhysicalTarget": false,
+          "verificationPending": true,
+          "notes": "Versión reducida para Game Boy Color. Falta confirmar región y fecha exactas de cada lanzamiento."
+        },
+        {
+          "id": "london-1969-1999-ps1",
+          "title": "Grand Theft Auto: London 1969",
+          "workIds": [
+            "london-1969-1999"
+          ],
+          "platformId": "ps1",
+          "releaseType": "original",
+          "deliveryByComponent": [
+            "disc"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "discCount": 1,
+          "codeStatus": "not-applicable",
+          "region": "PAL",
+          "year": 1999,
+          "isPrimaryPhysicalTarget": true,
+          "sourceUrl": "https://en.wikipedia.org/wiki/Grand_Theft_Auto:_London_1969",
+          "lastVerified": "2026-12-15",
+          "verificationPending": true,
+          "notes": "En PlayStation salió como disco propio en el Reino Unido (abril de 1999) y dentro de la compilación Director's Cut. No encontré una edición independiente norteamericana confirmada."
+        },
+        {
+          "id": "gta-2-1999-ps1-na",
+          "title": "Grand Theft Auto 2",
+          "workIds": [
+            "gta-2-1999"
+          ],
+          "platformId": "ps1",
+          "releaseType": "port",
+          "deliveryByComponent": [
+            "disc"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "discCount": 1,
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 1999,
+          "isPrimaryPhysicalTarget": true
+        },
+        {
+          "id": "gta-2-2000-dreamcast-na",
+          "title": "Grand Theft Auto 2",
+          "workIds": [
+            "gta-2-1999"
+          ],
+          "platformId": "dreamcast",
+          "releaseType": "port",
+          "deliveryByComponent": [
+            "disc"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "discCount": 1,
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2000,
+          "isPrimaryPhysicalTarget": false
+        },
+        {
+          "id": "gta-2-2000-gbc",
+          "title": "Grand Theft Auto 2",
+          "workIds": [
+            "gta-2-1999"
+          ],
+          "platformId": "gb-color",
+          "releaseType": "port",
+          "deliveryByComponent": [
+            "cartridge"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "codeStatus": "not-applicable",
+          "region": "PAL",
+          "year": 2000,
+          "isPrimaryPhysicalTarget": false,
+          "verificationPending": true,
+          "sourceUrl": "https://tcrf.net/Grand_Theft_Auto_2_(Game_Boy_Color)",
+          "lastVerified": "2026-12-15",
+          "notes": "Hubo builds distintas para Estados Unidos y Europa; las fuentes no coinciden en la fecha exacta (octubre a diciembre de 2000)."
+        },
+        {
+          "id": "gta-3-2001-ps2-na",
+          "title": "Grand Theft Auto III",
+          "workIds": [
+            "gta-3-2001"
+          ],
+          "platformId": "ps2",
+          "releaseType": "original",
+          "deliveryByComponent": [
+            "disc"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "discCount": 1,
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2001,
+          "isPrimaryPhysicalTarget": true
+        },
+        {
+          "id": "vice-city-2002-ps2-na",
+          "title": "Grand Theft Auto: Vice City",
+          "workIds": [
+            "vice-city-2002"
+          ],
+          "platformId": "ps2",
+          "releaseType": "original",
+          "deliveryByComponent": [
+            "disc"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "discCount": 1,
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2002,
+          "isPrimaryPhysicalTarget": true
+        },
+        {
+          "id": "san-andreas-2004-ps2-na",
+          "title": "Grand Theft Auto: San Andreas",
+          "workIds": [
+            "san-andreas-2004"
+          ],
+          "platformId": "ps2",
+          "releaseType": "original",
+          "deliveryByComponent": [
+            "disc"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "discCount": 1,
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2004,
+          "isPrimaryPhysicalTarget": true,
+          "catalogRef": {
+            "consoleId": "ps2",
+            "gameId": "grand-theft-auto-san-andreas"
+          }
+        },
+        {
+          "id": "gta-double-pack-2003-ps2-na",
+          "title": "Grand Theft Auto Double Pack",
+          "workIds": [
+            "gta-3-2001",
+            "vice-city-2002"
+          ],
+          "platformId": "ps2",
+          "releaseType": "collection",
+          "deliveryByComponent": [
+            "disc"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "discCount": 2,
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2003,
+          "isPrimaryPhysicalTarget": false,
+          "sourceUrl": "https://gamesdb.launchbox-app.com/games/details/31076-grand-theft-auto-double-pack",
+          "lastVerified": "2026-12-15",
+          "notes": "Reedición Greatest Hits con GTA III y Vice City, cada uno en su disco."
+        },
+        {
+          "id": "gta-trilogy-2006-ps2-na",
+          "title": "Grand Theft Auto: The Trilogy",
+          "workIds": [
+            "gta-3-2001",
+            "vice-city-2002",
+            "san-andreas-2004"
+          ],
+          "platformId": "ps2",
+          "releaseType": "collection",
+          "deliveryByComponent": [
+            "disc"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "discCount": 3,
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2006,
+          "isPrimaryPhysicalTarget": false,
+          "sourceUrl": "https://gamedeveloper.com/game-platforms/rockstar-brings-i-gta-the-trilogy-i-to-ps2-for-holidays",
+          "lastVerified": "2026-12-15",
+          "notes": "Compilación original de PS2 (no la Definitive Edition de 2021). Serial norteamericano SLUS-27006."
+        },
+        {
+          "id": "advance-2004-gba-na",
+          "title": "Grand Theft Auto Advance",
+          "workIds": [
+            "advance-2004"
+          ],
+          "platformId": "gba-sp",
+          "releaseType": "original",
+          "deliveryByComponent": [
+            "cartridge"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2004,
+          "isPrimaryPhysicalTarget": true
+        },
+        {
+          "id": "liberty-city-stories-2005-psp-na",
+          "title": "Grand Theft Auto: Liberty City Stories",
+          "workIds": [
+            "liberty-city-stories-2005"
+          ],
+          "platformId": "psp",
+          "releaseType": "original",
+          "deliveryByComponent": [
+            "umd"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "discCount": 1,
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2005,
+          "isPrimaryPhysicalTarget": true
+        },
+        {
+          "id": "liberty-city-stories-2006-ps2-na",
+          "title": "Grand Theft Auto: Liberty City Stories",
+          "workIds": [
+            "liberty-city-stories-2005"
+          ],
+          "platformId": "ps2",
+          "releaseType": "port",
+          "deliveryByComponent": [
+            "disc"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "discCount": 1,
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2006,
+          "isPrimaryPhysicalTarget": false
+        },
+        {
+          "id": "vice-city-stories-2006-psp-na",
+          "title": "Grand Theft Auto: Vice City Stories",
+          "workIds": [
+            "vice-city-stories-2006"
+          ],
+          "platformId": "psp",
+          "releaseType": "original",
+          "deliveryByComponent": [
+            "umd"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "discCount": 1,
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2006,
+          "isPrimaryPhysicalTarget": true,
+          "catalogRef": {
+            "consoleId": "psp",
+            "gameId": "grand-theft-auto-vice-city-stories"
+          }
+        },
+        {
+          "id": "vice-city-stories-2007-ps2-na",
+          "title": "Grand Theft Auto: Vice City Stories",
+          "workIds": [
+            "vice-city-stories-2006"
+          ],
+          "platformId": "ps2",
+          "releaseType": "port",
+          "deliveryByComponent": [
+            "disc"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "discCount": 1,
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2007,
+          "isPrimaryPhysicalTarget": false
+        },
+        {
+          "id": "gta-4-2008-x360-na",
+          "title": "Grand Theft Auto IV",
+          "workIds": [
+            "gta-4-2008"
+          ],
+          "platformId": "xbox-360-e",
+          "releaseType": "original",
+          "deliveryByComponent": [
+            "disc"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "discCount": 1,
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2008,
+          "isPrimaryPhysicalTarget": true,
+          "catalogRef": {
+            "consoleId": "xbox-360-e",
+            "gameId": "xbox-360-grand-theft-auto-iv"
+          }
+        },
+        {
+          "id": "gta-4-2008-ps3-na",
+          "title": "Grand Theft Auto IV",
+          "workIds": [
+            "gta-4-2008"
+          ],
+          "platformId": "ps3",
+          "releaseType": "original",
+          "deliveryByComponent": [
+            "disc"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "discCount": 1,
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2008,
+          "isPrimaryPhysicalTarget": false
+        },
+        {
+          "id": "episodes-from-liberty-city-2009-x360-na",
+          "title": "Grand Theft Auto: Episodes from Liberty City",
+          "workIds": [
+            "episodes-from-liberty-city-2009"
+          ],
+          "platformId": "xbox-360-e",
+          "releaseType": "original",
+          "deliveryByComponent": [
+            "disc"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "discCount": 1,
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2009,
+          "isPrimaryPhysicalTarget": true,
+          "notes": "Los dos episodios en un disco que no necesita GTA IV para jugarse."
+        },
+        {
+          "id": "episodes-from-liberty-city-2010-ps3-na",
+          "title": "Grand Theft Auto: Episodes from Liberty City",
+          "workIds": [
+            "episodes-from-liberty-city-2009"
+          ],
+          "platformId": "ps3",
+          "releaseType": "port",
+          "deliveryByComponent": [
+            "disc"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "discCount": 1,
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2010,
+          "isPrimaryPhysicalTarget": false,
+          "verificationPending": true,
+          "notes": "Llegó a PS3 en 2010; falta confirmar la fecha exacta contra una fuente primaria."
+        },
+        {
+          "id": "gta-4-complete-2010-x360-na",
+          "title": "Grand Theft Auto IV: The Complete Edition",
+          "workIds": [
+            "gta-4-2008",
+            "episodes-from-liberty-city-2009"
+          ],
+          "platformId": "xbox-360-e",
+          "releaseType": "collection",
+          "deliveryByComponent": [
+            "disc"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "discCount": 2,
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2010,
+          "isPrimaryPhysicalTarget": false,
+          "sourceUrl": "https://www.gtabase.com/grand-theft-auto-iv/overview-iv",
+          "lastVerified": "2026-12-15",
+          "notes": "GTA IV y Episodes from Liberty City juntos. Salió el 26 de octubre de 2010."
+        },
+        {
+          "id": "gta-4-complete-2010-ps3-na",
+          "title": "Grand Theft Auto IV: The Complete Edition",
+          "workIds": [
+            "gta-4-2008",
+            "episodes-from-liberty-city-2009"
+          ],
+          "platformId": "ps3",
+          "releaseType": "collection",
+          "deliveryByComponent": [
+            "disc"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "discCount": 2,
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2010,
+          "isPrimaryPhysicalTarget": false,
+          "sourceUrl": "https://www.gtabase.com/grand-theft-auto-iv/overview-iv",
+          "lastVerified": "2026-12-15",
+          "notes": "GTA IV y Episodes from Liberty City juntos. Salió el 26 de octubre de 2010."
+        },
+        {
+          "id": "chinatown-wars-2009-ds-na",
+          "title": "Grand Theft Auto: Chinatown Wars",
+          "workIds": [
+            "chinatown-wars-2009"
+          ],
+          "platformId": "ds-lite",
+          "releaseType": "original",
+          "deliveryByComponent": [
+            "cartridge"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2009,
+          "isPrimaryPhysicalTarget": true
+        },
+        {
+          "id": "chinatown-wars-2009-psp-na",
+          "title": "Grand Theft Auto: Chinatown Wars",
+          "workIds": [
+            "chinatown-wars-2009"
+          ],
+          "platformId": "psp",
+          "releaseType": "port",
+          "deliveryByComponent": [
+            "umd"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "discCount": 1,
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2009,
+          "isPrimaryPhysicalTarget": false
+        },
+        {
+          "id": "gta-5-2013-ps3-na",
+          "title": "Grand Theft Auto V",
+          "workIds": [
+            "gta-5-2013"
+          ],
+          "platformId": "ps3",
+          "releaseType": "original",
+          "deliveryByComponent": [
+            "disc"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "discCount": 1,
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2013,
+          "isPrimaryPhysicalTarget": true,
+          "catalogRef": {
+            "consoleId": "ps3",
+            "gameId": "grand-theft-auto-v"
+          }
+        },
+        {
+          "id": "gta-5-2013-x360-na",
+          "title": "Grand Theft Auto V",
+          "workIds": [
+            "gta-5-2013"
+          ],
+          "platformId": "xbox-360-e",
+          "releaseType": "original",
+          "deliveryByComponent": [
+            "disc"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "discCount": 2,
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2013,
+          "isPrimaryPhysicalTarget": false,
+          "notes": "Viene en dos discos."
+        },
+        {
+          "id": "gta-5-2014-ps4-na",
+          "title": "Grand Theft Auto V",
+          "workIds": [
+            "gta-5-2013"
+          ],
+          "platformId": "ps4",
+          "releaseType": "remaster",
+          "deliveryByComponent": [
+            "disc"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "discCount": 1,
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2014,
+          "isPrimaryPhysicalTarget": false,
+          "catalogRef": {
+            "consoleId": "ps4",
+            "gameId": "grand-theft-auto-v"
+          }
+        },
+        {
+          "id": "gta-5-2022-ps5-na",
+          "title": "Grand Theft Auto V",
+          "workIds": [
+            "gta-5-2013"
+          ],
+          "platformId": "ps5",
+          "releaseType": "remaster",
+          "deliveryByComponent": [
+            "disc"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "discCount": 1,
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2022,
+          "isPrimaryPhysicalTarget": false,
+          "sourceUrl": "https://www.videogameschronicle.com/news/the-boxed-versions-of-gta-v-have-been-dated-for-ps5-and-xbox-series-x",
+          "lastVerified": "2026-12-15",
+          "notes": "Versión ampliada y mejorada. El disco salió el 12 de abril de 2022, un mes después de la versión digital, e incluye GTA Online."
+        },
+        {
+          "id": "gta-trilogy-definitive-2021-ps4-na",
+          "title": "Grand Theft Auto: The Trilogy – The Definitive Edition",
+          "workIds": [
+            "gta-3-2001",
+            "vice-city-2002",
+            "san-andreas-2004"
+          ],
+          "platformId": "ps4",
+          "releaseType": "collection",
+          "deliveryByComponent": [
+            "disc"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "discCount": 1,
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2021,
+          "isPrimaryPhysicalTarget": false,
+          "sourceUrl": "https://www.gameinformer.com/2021/11/30/grand-theft-auto-the-trilogy-the-definitive-edition-receives-dozens-of-fixes-physical",
+          "lastVerified": "2026-12-15",
+          "notes": "Remasters de GTA III, Vice City y San Andreas. El disco se atrasó al 17 de diciembre de 2021. No encontré disco de PS5 confirmado."
+        },
+        {
+          "id": "gta-trilogy-definitive-2022-switch-na",
+          "title": "Grand Theft Auto: The Trilogy – The Definitive Edition",
+          "workIds": [
+            "gta-3-2001",
+            "vice-city-2002",
+            "san-andreas-2004"
+          ],
+          "platformId": "switch",
+          "releaseType": "collection",
+          "deliveryByComponent": [
+            "cartridge",
+            "digital"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2022,
+          "isPrimaryPhysicalTarget": false,
+          "sourceUrl": "https://www.nme.com/news/physical-copies-of-grand-theft-auto-the-trilogy-on-switch-need-an-add-on-download-3079700",
+          "lastVerified": "2026-12-15",
+          "verificationPending": true,
+          "notes": "El cartucho pide una descarga adicional para jugar (la caja lo avisa). Salió a principios de 2022; falta confirmar la fecha exacta."
+        },
+        {
+          "id": "gta-6-2026-ps5",
+          "title": "Grand Theft Auto VI",
+          "workIds": [
+            "gta-6-2026"
+          ],
+          "platformId": "ps5",
+          "releaseType": "original",
+          "deliveryByComponent": [
+            "voucher"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "not-announced",
+          "codeStatus": "included",
+          "region": "Global",
+          "year": 2026,
+          "isPrimaryPhysicalTarget": true,
+          "sourceUrl": "https://www.videogameschronicle.com/news/rockstar-confirms-there-will-be-no-disc-version-of-gta6-at-launch/",
+          "lastVerified": "2026-12-15",
+          "notes": "La versión en caja trae sólo un código de descarga, sin disco. Rockstar no anunció un disco. Hay reportes de cajas sin código o con el código ya usado: revisarlo antes de comprar una usada."
+        }
+      ],
+      "editions": [
+        {
+          "id": "gta-4-special-edition-x360",
+          "releaseId": "gta-4-2008-x360-na",
+          "name": "Grand Theft Auto IV: Special Edition (Xbox 360)",
+          "year": 2008,
+          "isCrownJewel": true,
+          "completenessChecklist": [
+            "safeDepositBox",
+            "disc",
+            "artbook",
+            "soundtrackCd",
+            "duffelBag",
+            "keychain"
+          ],
+          "notes": "Caja de seguridad metálica con cerradura y llaves, artbook, CD con parte del soundtrack, bolso Rockstar y llavero. Precio de lanzamiento: USD 89,99.",
+          "sourceUrl": "https://www.escapistmagazine.com/rockstar-releases-details-of-grand-theft-auto-iv-special-edition/",
+          "lastVerified": "2026-12-15"
+        },
+        {
+          "id": "gta-4-special-edition-ps3",
+          "releaseId": "gta-4-2008-ps3-na",
+          "name": "Grand Theft Auto IV: Special Edition (PS3)",
+          "year": 2008,
+          "isCrownJewel": false,
+          "completenessChecklist": [
+            "safeDepositBox",
+            "disc",
+            "artbook",
+            "soundtrackCd",
+            "duffelBag",
+            "keychain"
+          ],
+          "notes": "El mismo contenido que la de Xbox 360. Se marca como crown jewel una sola, la de la plataforma principal, para no duplicar la pieza.",
+          "sourceUrl": "https://www.escapistmagazine.com/rockstar-releases-details-of-grand-theft-auto-iv-special-edition/",
+          "lastVerified": "2026-12-15"
+        },
+        {
+          "id": "gta-5-special-edition-ps3",
+          "releaseId": "gta-5-2013-ps3-na",
+          "name": "Grand Theft Auto V: Special Edition",
+          "year": 2013,
+          "isCrownJewel": false,
+          "completenessChecklist": [
+            "steelbook",
+            "disc",
+            "blueprintMap"
+          ],
+          "notes": "Steelbook, mapa blueprint de Los Santos y Blaine County y contenido extra en el juego. Las fuentes no coinciden del todo en los extras digitales. Precio de lanzamiento: USD 79,99. También salió para Xbox 360.",
+          "sourceUrl": "https://www.gtabase.com/news/grand-theft-auto-v/grand-theft-auto-v-special-edition-and-collector-s-edition-announced-all-details",
+          "lastVerified": "2026-12-15"
+        },
+        {
+          "id": "gta-5-collectors-edition-ps3",
+          "releaseId": "gta-5-2013-ps3-na",
+          "name": "Grand Theft Auto V: Collector's Edition",
+          "year": 2013,
+          "isCrownJewel": true,
+          "completenessChecklist": [
+            "securityDepositBag",
+            "steelbook",
+            "disc",
+            "blueprintMap",
+            "newEraCap"
+          ],
+          "notes": "Todo lo de la Special Edition más un bolso de depósito con llave y una gorra New Era. Los códigos de contenido online pueden estar usados. Precio de lanzamiento: USD 149,99. También salió para Xbox 360.",
+          "sourceUrl": "https://www.gtabase.com/news/grand-theft-auto-v/grand-theft-auto-v-special-edition-and-collector-s-edition-announced-all-details",
+          "lastVerified": "2026-12-15"
+        }
+      ],
+      "hardware": []
     }
   }
 }
