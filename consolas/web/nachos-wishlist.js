@@ -42,7 +42,11 @@
   let capPicker = null;
   // Lo reservado como regalo no se muestra hasta que el dueño lo pida.
   let showReserved = false;
-  const openOwned = new Set();
+  // Qué está desplegado: secciones, deseos, lo que ya tenés y lo que encontró
+  // el Radar. Todo arranca plegado para que la página entre en una pantalla;
+  // el conjunto sobrevive a cada repintado (la página se rearma entera
+  // después de cada acción).
+  const openKeys = new Set();
 
   const escapeHtml = (value = "") =>
     String(value)
@@ -88,6 +92,24 @@
     }
     busy = false;
     render();
+  }
+
+  const usd = (value) => `USD ${Number(value).toLocaleString("es-AR")}`;
+  const plural = (count, [one, many]) => `${count} ${count === 1 ? one : many}`;
+
+  /** Atributos de un <details> cuyo estado abierto se recuerda entre repintados. */
+  function disclosure(key) {
+    return `data-open-key="${escapeHtml(key)}"${openKeys.has(key) ? " open" : ""}`;
+  }
+
+  /** Tira de tapas para el resumen plegado: se ve de un vistazo qué hay adentro. */
+  function coverStrip(entries, max = 5) {
+    const shown = entries.slice(0, max);
+    const rest = entries.length - shown.length;
+    if (!shown.length) return "";
+    return `<span class="nw-strip" aria-hidden="true">${shown
+      .map((entry) => `<img class="nw-strip-img" src="${escapeHtml(entry.coverUrl)}" alt="" loading="lazy" />`)
+      .join("")}${rest > 0 ? `<span class="nw-strip-more">+${rest}</span>` : ""}</span>`;
   }
 
   function priceLine(range) {
@@ -217,7 +239,14 @@
       <p class="nw-radar-state is-${escapeHtml(search.status)}">${escapeHtml(summary)}
         <a href="./chasing-games.html">Ajustar búsqueda</a></p>
       ${search.lastError ? `<p class="nw-warning">La última vuelta falló: ${escapeHtml(search.lastError)}</p>` : ""}
-      ${top.length ? `<ul class="nw-radar-results">${top.map(radarResult).join("")}</ul>` : ""}
+      ${
+        top.length
+          ? `<details class="nw-radar-more" ${disclosure(`radar:${search.id}`)}>
+              <summary>Ver ${top.length === 1 ? "la mejor publicación" : `las ${top.length} mejores publicaciones`}</summary>
+              <ul class="nw-radar-results">${top.map(radarResult).join("")}</ul>
+            </details>`
+          : ""
+      }
     </div>`;
   }
 
@@ -249,11 +278,11 @@
    * para ellas: antes el único camino era un link chico dentro de su deseo, el
    * último de la lista, y el dueño no lo encontraba.
    */
-  function collectionsBar() {
+  function collectionsLinks() {
     const options = model.franchiseOptions || [];
     if (!options.length) return "";
     return `<nav class="nw-collections" aria-label="Colecciones temáticas">
-      <span class="eyebrow">Colecciones</span>
+      <span class="muted">Abrir el tracker:</span>
       ${options
         .map(
           (option) =>
@@ -507,7 +536,10 @@
     perform(
       "Guardando deseo…",
       async () => {
-        wishlist.saveWish(input, { wishesById: model.wishesById });
+        const saved = wishlist.saveWish(input, { wishesById: model.wishesById });
+        // Que el deseo recién guardado quede a la vista, no plegado al fondo.
+        openKeys.add(`section:${wishlist.wishSectionId(saved)}`);
+        openKeys.add(`wish:${saved.id}`);
         editor = null;
       },
       editing ? "Deseo actualizado." : "Deseo agregado."
@@ -550,114 +582,199 @@
     return `USD ${low ?? high}`;
   }
 
+  /**
+   * Una consola o un control: plegado muestra foto, nombre, edición y precio,
+   * que es lo que hace falta para elegir. Estado, notas, links y acciones
+   * quedan al desplegar.
+   */
   function hardwareCard(wish) {
     const entry = wish.entries[0];
     const day = (value) => String(value || "").slice(0, 10);
-    const meta = [entry.hardwareTypeLabel, entry.platform, entry.edition].filter(Boolean).join(" · ");
+    const meta = [entry.edition || entry.hardwareTypeLabel, entry.platform].filter(Boolean).join(" · ");
     const price = hardwarePrice(entry.priceRange);
-    return `<article class="nw-wish nw-hw${wish.fulfilled ? " is-fulfilled" : ""}${wish.reserved ? " is-reserved" : ""}">
-      <div class="nw-hw-body">
+    return `<details class="nw-wish nw-hw${wish.fulfilled ? " is-fulfilled" : ""}${wish.reserved ? " is-reserved" : ""}" ${disclosure(`wish:${wish.id}`)}>
+      <summary class="nw-hw-summary">
         <img class="nw-hw-photo" src="${escapeHtml(entry.coverUrl)}" alt="" loading="lazy" />
-        <div class="nw-piece-id">
-          <h2 class="nw-wish-title">${escapeHtml(wish.title)}</h2>
-          ${meta ? `<p class="muted">${escapeHtml(meta)}</p>` : ""}
-          ${price ? `<p class="nw-hw-price">${escapeHtml(price)} <span class="muted">sin envío</span></p>` : ""}
-          <p class="muted nw-hw-condition">${escapeHtml(entry.conditionLabel)}</p>
-          ${entry.priceNote ? `<p class="muted nw-hint">${escapeHtml(entry.priceNote)}</p>` : ""}
-          ${wish.note ? `<p class="nw-wish-note">${escapeHtml(wish.note)}</p>` : ""}
-          ${
-            wish.reserved
-              ? `<p class="nw-tag">🎁 Reservado por ${escapeHtml(wish.reservation.by)}${
-                  wish.reservation.note ? ` · ${escapeHtml(wish.reservation.note)}` : ""
-                }</p>`
-              : ""
-          }
-          ${wish.fulfilled ? `<p class="nw-tag">Ya lo tenés${entry.acquiredAt ? ` desde ${escapeHtml(day(entry.acquiredAt))}` : ""}</p>` : ""}
-          ${
-            entry.links.length
-              ? `<p class="nw-hw-links">${entry.links
-                  .map(
-                    (link) =>
-                      `<a class="btn-link" href="${escapeHtml(link.url)}" target="_blank" rel="noreferrer noopener">${escapeHtml(link.label || "Ver link")}</a>`
-                  )
-                  .join("")}</p>`
-              : ""
-          }
-        </div>
-      </div>
-      <footer class="nw-wish-actions">
+        <span class="nw-wish-main">
+          <span class="nw-wish-title">${escapeHtml(wish.title)}</span>
+          ${meta ? `<span class="nw-wish-meta">${escapeHtml(meta)}</span>` : ""}
+          ${price ? `<span class="nw-hw-price">${escapeHtml(price)} <span class="muted">sin envío</span></span>` : ""}
+          ${wish.reserved ? `<span class="nw-tag">🎁 Reservado</span>` : ""}
+          ${wish.fulfilled ? `<span class="nw-tag">Ya lo tenés</span>` : ""}
+        </span>
+      </summary>
+      <div class="nw-wish-body">
+        <p class="muted nw-hw-condition">${escapeHtml(entry.conditionLabel)}</p>
+        ${entry.priceNote ? `<p class="muted nw-hint">${escapeHtml(entry.priceNote)}</p>` : ""}
+        ${wish.note ? `<p class="nw-wish-note">${escapeHtml(wish.note)}</p>` : ""}
         ${
-          wish.fulfilled
-            ? ""
-            : `<button class="btn-link" type="button" data-hw-acquired="${escapeHtml(wish.id)}"${busy ? " disabled" : ""}>Ya lo tengo</button>`
+          wish.reserved
+            ? `<p class="nw-tag">Reservado por ${escapeHtml(wish.reservation.by)}${
+                wish.reservation.note ? ` · ${escapeHtml(wish.reservation.note)}` : ""
+              }</p>`
+            : ""
         }
-        ${wish.reserved ? `<button class="btn-link" type="button" data-unreserve="${escapeHtml(wish.id)}"${busy ? " disabled" : ""}>Quitar reserva</button>` : ""}
-        <button class="btn-link" type="button" data-edit-wish="${escapeHtml(wish.id)}">Editar</button>
-        <button class="btn-link" type="button" data-delete-wish="${escapeHtml(wish.id)}">Borrar deseo</button>
-      </footer>
-    </article>`;
+        ${wish.fulfilled && entry.acquiredAt ? `<p class="nw-tag">Lo tenés desde ${escapeHtml(day(entry.acquiredAt))}</p>` : ""}
+        ${
+          entry.links.length
+            ? `<p class="nw-hw-links">${entry.links
+                .map(
+                  (link) =>
+                    `<a class="btn-link" href="${escapeHtml(link.url)}" target="_blank" rel="noreferrer noopener">${escapeHtml(link.label || "Ver link")}</a>`
+                )
+                .join("")}</p>`
+            : ""
+        }
+        <footer class="nw-wish-actions">
+          ${
+            wish.fulfilled
+              ? ""
+              : `<button class="btn-link" type="button" data-hw-acquired="${escapeHtml(wish.id)}"${busy ? " disabled" : ""}>Ya lo tengo</button>`
+          }
+          ${wish.reserved ? `<button class="btn-link" type="button" data-unreserve="${escapeHtml(wish.id)}"${busy ? " disabled" : ""}>Quitar reserva</button>` : ""}
+          <button class="btn-link" type="button" data-edit-wish="${escapeHtml(wish.id)}">Editar</button>
+          <button class="btn-link" type="button" data-delete-wish="${escapeHtml(wish.id)}">Borrar deseo</button>
+        </footer>
+      </div>
+    </details>`;
+  }
+
+  /** La línea de contexto del resumen plegado: cuánto sale lo que falta y qué busca el Radar. */
+  function wishMeta(wish) {
+    if (wish.fulfilled) return wish.kind === "franchise" ? `Colección ${wish.franchiseName || ""} completa` : "Cumplido";
+    const cost = wishlist.missingCost(wish);
+    const hunting = wish.missing.filter((entry) => radarSearchFor(entry)?.status === "active").length;
+    return [
+      wish.kind === "franchise" ? `Estantería física de ${wish.franchiseName || wish.franchiseId}` : "",
+      cost.priced
+        ? `≈ ${usd(cost.total)} lo que falta${cost.priced < cost.missing ? ` (${cost.priced} de ${cost.missing} con precio)` : ""}`
+        : "",
+      hunting ? `${hunting} en el Radar` : ""
+    ]
+      .filter(Boolean)
+      .join(" · ");
   }
 
   function wishCard(wish) {
     if (wish.kind === "hardware") return hardwareCard(wish);
     const percent = wish.total ? Math.round((wish.owned / wish.total) * 100) : 0;
     const owned = wish.entries.filter((entry) => entry.owned);
-    const showOwned = openOwned.has(wish.id);
     const progress =
       wish.total === 1 ? (wish.fulfilled ? "Ya lo tenés" : "Te falta") : `${wish.owned} de ${wish.total}`;
-    return `<article class="nw-wish${wish.fulfilled ? " is-fulfilled" : ""}">
-      <header class="nw-wish-head">
-        <div>
-          <h2 class="nw-wish-title">${escapeHtml(wish.title)}</h2>
-          ${wish.note ? `<p class="nw-wish-note">${escapeHtml(wish.note)}</p>` : ""}
-          ${
-            wish.kind === "franchise"
-              ? `<p class="muted">Estantería física de <a href="./franchise-collection.html?id=${encodeURIComponent(
-                  wish.franchiseId
-                )}">${escapeHtml(wish.franchiseName || wish.franchiseId)}</a></p>`
-              : ""
-          }
-        </div>
-        <div class="nw-wish-progress">
+    const meta = wishMeta(wish);
+    return `<details class="nw-wish${wish.fulfilled ? " is-fulfilled" : ""}" ${disclosure(`wish:${wish.id}`)}>
+      <summary class="nw-wish-summary">
+        <span class="nw-wish-main">
+          <span class="nw-wish-title">${escapeHtml(wish.title)}</span>
+          ${meta ? `<span class="nw-wish-meta">${escapeHtml(meta)}</span>` : ""}
+        </span>
+        ${coverStrip(wish.missing.length ? wish.missing : wish.entries)}
+        <span class="nw-wish-progress">
           <span class="nw-progress-value">${escapeHtml(progress)}</span>
           ${wish.total > 1 ? `<span class="nw-track"><span style="width:${percent}%"></span></span>` : ""}
-        </div>
-      </header>
-      ${wish.total ? "" : `<p class="nw-warning">Esta colección todavía no tiene lanzamientos cargados.</p>`}
-      ${wish.missing.length ? `<ul class="nw-pieces">${wish.missing.map((entry) => pieceRow(wish, entry)).join("")}</ul>` : ""}
-      ${
-        owned.length
-          ? `<button class="nw-owned-toggle" type="button" data-toggle-owned="${escapeHtml(wish.id)}" aria-expanded="${showOwned}">
-              ${showOwned ? "Ocultar" : "Ver"} lo que ya tenés (${owned.length})
-            </button>
-            ${
-              showOwned
-                ? `<ul class="nw-owned">${owned
-                    .map((entry) => `<li>${escapeHtml(entry.title)} <span class="muted">· ${escapeHtml(entry.platform)}</span></li>`)
-                    .join("")}</ul>`
-                : ""
-            }`
-          : ""
-      }
-      <footer class="nw-wish-actions">
+        </span>
+      </summary>
+      <div class="nw-wish-body">
+        ${wish.note ? `<p class="nw-wish-note">${escapeHtml(wish.note)}</p>` : ""}
+        ${wish.total ? "" : `<p class="nw-warning">Esta colección todavía no tiene lanzamientos cargados.</p>`}
+        ${wish.missing.length ? `<ul class="nw-pieces">${wish.missing.map((entry) => pieceRow(wish, entry)).join("")}</ul>` : ""}
         ${
-          wish.kind === "franchise"
-            ? `<a class="btn-link btn-primary" href="./franchise-collection.html?id=${encodeURIComponent(wish.franchiseId)}">Abrir la colección</a>`
+          owned.length
+            ? `<details class="nw-owned-box" ${disclosure(`owned:${wish.id}`)}>
+                <summary>Lo que ya tenés (${owned.length})</summary>
+                <ul class="nw-owned">${owned
+                  .map((entry) => `<li>${escapeHtml(entry.title)} <span class="muted">· ${escapeHtml(entry.platform)}</span></li>`)
+                  .join("")}</ul>
+              </details>`
             : ""
         }
-        <button class="btn-link" type="button" data-edit-wish="${escapeHtml(wish.id)}">Editar</button>
-        <button class="btn-link" type="button" data-delete-wish="${escapeHtml(wish.id)}">Borrar deseo</button>
-      </footer>
-    </article>`;
+        <footer class="nw-wish-actions">
+          ${
+            wish.kind === "franchise"
+              ? `<a class="btn-link btn-primary" href="./franchise-collection.html?id=${encodeURIComponent(wish.franchiseId)}">Abrir la colección</a>`
+              : ""
+          }
+          <button class="btn-link" type="button" data-edit-wish="${escapeHtml(wish.id)}">Editar</button>
+          <button class="btn-link" type="button" data-delete-wish="${escapeHtml(wish.id)}">Borrar deseo</button>
+        </footer>
+      </div>
+    </details>`;
   }
 
   function filterBar() {
     if (!model.wishes.length) return "";
     const counts = { pending: model.totals.pending, fulfilled: model.totals.fulfilled, all: model.totals.wishes };
-    return `<nav class="nw-filters pill-group" aria-label="Filtrar deseos">${FILTERS.map(
-      (item) =>
-        `<button class="pill${filter === item.id ? " is-active" : ""}" type="button" data-filter="${item.id}">${escapeHtml(item.label)} (${counts[item.id]})</button>`
-    ).join("")}</nav>`;
+    const anyOpen = [...openKeys].some((key) => key.startsWith("section:"));
+    return `<div class="nw-toolbar">
+      <nav class="nw-filters pill-group" aria-label="Filtrar deseos">${FILTERS.map(
+        (item) =>
+          `<button class="pill${filter === item.id ? " is-active" : ""}" type="button" data-filter="${item.id}">${escapeHtml(item.label)} (${counts[item.id]})</button>`
+      ).join("")}</nav>
+      <button class="btn-link" type="button" data-action="${anyOpen ? "collapse-all" : "expand-all"}">${anyOpen ? "Plegar todo" : "Abrir las secciones"}</button>
+    </div>`;
+  }
+
+  /** Rango de precios de una sección de consolas o controles: «USD 21 a 400». */
+  function hardwareSpan(wishes) {
+    const prices = wishes
+      .flatMap((wish) => [wish.entries[0]?.priceRange?.low, wish.entries[0]?.priceRange?.high])
+      .filter((value) => value != null);
+    if (!prices.length) return "";
+    const low = Math.min(...prices);
+    const high = Math.max(...prices);
+    return low === high ? usd(low) : `${usd(low)} a ${Number(high).toLocaleString("es-AR")}`;
+  }
+
+  function sectionMeta(section) {
+    const wishes = section.wishes;
+    if (!wishes.length) return section.id === "collections" ? "Ningún deseo todavía" : "";
+    if (section.id === "consoles" || section.id === "accessories") {
+      return [plural(wishes.length, section.unit), hardwareSpan(wishes)].filter(Boolean).join(" · ");
+    }
+    const missing = wishes.reduce((sum, wish) => sum + wish.missing.length, 0);
+    return [
+      plural(wishes.length, ["deseo", "deseos"]),
+      missing ? `te ${missing === 1 ? "falta" : "faltan"} ${plural(missing, section.unit)}` : "no te falta nada"
+    ].join(" · ");
+  }
+
+  function sectionStrip(section) {
+    const entries =
+      section.id === "consoles" || section.id === "accessories"
+        ? section.wishes.map((wish) => wish.entries[0]).filter(Boolean)
+        : section.wishes.flatMap((wish) => (wish.missing.length ? wish.missing : wish.entries));
+    return coverStrip(entries, 6);
+  }
+
+  function sectionBody(section) {
+    if (section.id === "consoles" || section.id === "accessories") {
+      return wishlist
+        .groupHardwareByTier(section.wishes)
+        .map(
+          (tier) => `<h3 class="nw-tier is-${escapeHtml(tier.id)}">${escapeHtml(tier.label)}${
+            tier.detail ? ` <span class="muted">${escapeHtml(tier.detail)}</span>` : ""
+          }</h3>
+          <div class="nw-wishes nw-hw-grid-list">${tier.wishes.map(wishCard).join("")}</div>`
+        )
+        .join("");
+    }
+    return `${section.id === "collections" ? collectionsLinks() : ""}${
+      section.wishes.length ? `<div class="nw-wishes">${section.wishes.map(wishCard).join("")}</div>` : ""
+    }`;
+  }
+
+  function sectionBlock(section) {
+    const meta = sectionMeta(section);
+    return `<details class="nw-section is-${escapeHtml(section.id)}" ${disclosure(`section:${section.id}`)}>
+      <summary class="nw-section-summary">
+        <span class="nw-section-main">
+          <span class="nw-section-title">${escapeHtml(section.label)}</span>
+          ${meta ? `<span class="nw-section-meta">${escapeHtml(meta)}</span>` : ""}
+        </span>
+        ${sectionStrip(section)}
+      </summary>
+      <div class="nw-section-body">${sectionBody(section)}</div>
+    </details>`;
   }
 
   function wishesSection() {
@@ -672,28 +789,15 @@
         (showReserved || wish.fulfilled || !wish.reserved)
     );
     const notice = reservedNotice();
-    if (!visible.length) {
+    // Colecciones se muestra aunque esté vacía (salvo entre los cumplidos): es el camino a los trackers.
+    const keepCollections = filter !== "fulfilled" && (model.franchiseOptions || []).length > 0;
+    const sections = wishlist
+      .groupWishesBySection(visible)
+      .filter((section) => section.wishes.length || (section.id === "collections" && keepCollections));
+    if (!visible.length && !sections.length) {
       return `${notice}<p class="muted nw-hint">${filter === "fulfilled" ? "Todavía no cumpliste ningún deseo." : "No te falta nada. Hora de desear algo nuevo."}</p>`;
     }
-    const games = visible.filter((wish) => wish.kind !== "hardware");
-    const tiers = wishlist.groupHardwareByTier(visible);
-    const gamesBlock = games.length
-      ? `${tiers.length ? `<h2 class="nw-section-title">Juegos</h2>` : ""}<section class="nw-wishes">${games.map(wishCard).join("")}</section>`
-      : "";
-    const hardwareBlock = tiers.length
-      ? `<section class="nw-hardware" aria-label="Consolas y controles">
-          <h2 class="nw-section-title">Consolas y controles</h2>
-          ${tiers
-            .map(
-              (tier) => `<h3 class="nw-tier is-${escapeHtml(tier.id)}">${escapeHtml(tier.label)}${
-                tier.detail ? ` <span class="muted">${escapeHtml(tier.detail)}</span>` : ""
-              }</h3>
-              <div class="nw-wishes">${tier.wishes.map(wishCard).join("")}</div>`
-            )
-            .join("")}
-        </section>`
-      : "";
-    return `${notice}${gamesBlock}${hardwareBlock}`;
+    return `${notice}<div class="nw-sections">${sections.map(sectionBlock).join("")}</div>`;
   }
 
   /** Lo reservado se esconde para no arruinar la sorpresa, pero se avisa que existe. */
@@ -730,7 +834,6 @@
     }">← Volver a la colección</a></div>
       ${heroSection()}
       ${feedback ? `<p class="nw-feedback is-${escapeHtml(feedbackTone)}" role="status">${escapeHtml(feedback)}</p>` : ""}
-      ${collectionsBar()}
       ${capPickerPanel()}
       ${surpriseBlock()}
       ${editorPanel()}
@@ -859,14 +962,24 @@
         render();
       })
     );
-    each("[data-toggle-owned]", (button) =>
-      button.addEventListener("click", () => {
-        const id = button.dataset.toggleOwned;
-        if (openOwned.has(id)) openOwned.delete(id);
-        else openOwned.add(id);
-        render();
+    // Plegar y desplegar no repinta: sólo se anota, para respetarlo en el próximo repintado.
+    each("details[data-open-key]", (details) =>
+      details.addEventListener("toggle", () => {
+        if (details.open) openKeys.add(details.dataset.openKey);
+        else openKeys.delete(details.dataset.openKey);
+        const toggleAll = root.querySelector('[data-action="expand-all"], [data-action="collapse-all"]');
+        if (toggleAll && details.dataset.openKey.startsWith("section:")) {
+          const anyOpen = [...openKeys].some((key) => key.startsWith("section:"));
+          toggleAll.dataset.action = anyOpen ? "collapse-all" : "expand-all";
+          toggleAll.textContent = anyOpen ? "Plegar todo" : "Abrir las secciones";
+        }
       })
     );
+    root.querySelector('[data-action="expand-all"], [data-action="collapse-all"]')?.addEventListener("click", (event) => {
+      if (event.currentTarget.dataset.action === "collapse-all") openKeys.clear();
+      else root.querySelectorAll('details[data-open-key^="section:"]').forEach((details) => openKeys.add(details.dataset.openKey));
+      render();
+    });
     each("[data-edit-wish]", (button) =>
       button.addEventListener("click", () => {
         const wish = findWish(button.dataset.editWish);

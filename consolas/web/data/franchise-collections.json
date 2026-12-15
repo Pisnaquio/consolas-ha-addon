@@ -952,7 +952,9 @@
           "codeStatus": "not-applicable",
           "region": "NTSC-U/C",
           "year": 1998,
-          "isPrimaryPhysicalTarget": true
+          "isPrimaryPhysicalTarget": true,
+          "coverUrl": "./assets/franchise-covers/grand-theft-auto/gta-1998-ps1-na.jpg",
+          "coverSource": "libretro-thumbnails"
         },
         {
           "id": "gta-1999-gbc",
@@ -971,6 +973,8 @@
           "region": "NTSC-U/C",
           "year": 1999,
           "isPrimaryPhysicalTarget": false,
+          "coverUrl": "./assets/franchise-covers/grand-theft-auto/gta-1999-gbc.jpg",
+          "coverSource": "libretro-thumbnails",
           "verificationPending": true,
           "notes": "Versión reducida para Game Boy Color. Falta confirmar región y fecha exactas de cada lanzamiento."
         },
@@ -992,6 +996,8 @@
           "region": "PAL",
           "year": 1999,
           "isPrimaryPhysicalTarget": true,
+          "coverUrl": "./assets/franchise-covers/grand-theft-auto/london-1969-1999-ps1.jpg",
+          "coverSource": "libretro-thumbnails",
           "sourceUrl": "https://en.wikipedia.org/wiki/Grand_Theft_Auto:_London_1969",
           "lastVerified": "2026-12-15",
           "verificationPending": true,
@@ -1014,7 +1020,9 @@
           "codeStatus": "not-applicable",
           "region": "NTSC-U/C",
           "year": 1999,
-          "isPrimaryPhysicalTarget": true
+          "isPrimaryPhysicalTarget": true,
+          "coverUrl": "./assets/franchise-covers/grand-theft-auto/gta-2-1999-ps1-na.jpg",
+          "coverSource": "libretro-thumbnails"
         },
         {
           "id": "gta-2-2000-dreamcast-na",
@@ -1033,7 +1041,9 @@
           "codeStatus": "not-applicable",
           "region": "NTSC-U/C",
           "year": 2000,
-          "isPrimaryPhysicalTarget": false
+          "isPrimaryPhysicalTarget": false,
+          "coverUrl": "./assets/franchise-covers/grand-theft-auto/gta-2-2000-dreamcast-na.jpg",
+          "coverSource": "libretro-thumbnails"
         },
         {
           "id": "gta-2-2000-gbc",
@@ -1074,7 +1084,9 @@
           "codeStatus": "not-applicable",
           "region": "NTSC-U/C",
           "year": 2001,
-          "isPrimaryPhysicalTarget": true
+          "isPrimaryPhysicalTarget": true,
+          "coverUrl": "./assets/franchise-covers/grand-theft-auto/gta-3-2001-ps2-na.jpg",
+          "coverSource": "libretro-thumbnails"
         },
         {
           "id": "vice-city-2002-ps2-na",
@@ -1093,7 +1105,9 @@
           "codeStatus": "not-applicable",
           "region": "NTSC-U/C",
           "year": 2002,
-          "isPrimaryPhysicalTarget": true
+          "isPrimaryPhysicalTarget": true,
+          "coverUrl": "./assets/franchise-covers/grand-theft-auto/vice-city-2002-ps2-na.jpg",
+          "coverSource": "libretro-thumbnails"
         },
         {
           "id": "san-andreas-2004-ps2-na",
@@ -1137,6 +1151,8 @@
           "region": "NTSC-U/C",
           "year": 2003,
           "isPrimaryPhysicalTarget": false,
+          "coverUrl": "./assets/franchise-covers/grand-theft-auto/gta-double-pack-2003-ps2-na.jpg",
+          "coverSource": "launchbox-gamesdb",
           "sourceUrl": "https://gamesdb.launchbox-app.com/games/details/31076-grand-theft-auto-double-pack",
           "lastVerified": "2026-12-15",
           "notes": "Reedición Greatest Hits con GTA III y Vice City, cada uno en su disco."
@@ -1161,6 +1177,8 @@
           "region": "NTSC-U/C",
           "year": 2006,
           "isPrimaryPhysicalTarget": false,
+          "coverUrl": "./assets/franchise-covers/grand-theft-auto/gta-trilogy-2006-ps2-na.jpg",
+          "coverSource": "launchbox-gamesdb",
           "sourceUrl": "https://gamedeveloper.com/game-platforms/rockstar-brings-i-gta-the-trilogy-i-to-ps2-for-holidays",
           "lastVerified": "2026-12-15",
           "notes": "Compilación original de PS2 (no la Definitive Edition de 2021). Serial norteamericano SLUS-27006."
@@ -1181,7 +1199,9 @@
           "codeStatus": "not-applicable",
           "region": "NTSC-U/C",
           "year": 2004,
-          "isPrimaryPhysicalTarget": true
+          "isPrimaryPhysicalTarget": true,
+          "coverUrl": "./assets/franchise-covers/grand-theft-auto/advance-2004-gba-na.jpg",
+          "coverSource": "libretro-thumbnails"
         },
         {
           "id": "liberty-city-stories-2005-psp-na",
@@ -1200,7 +1220,9 @@
           "codeStatus": "not-applicable",
           "region": "NTSC-U/C",
           "year": 2005,
-          "isPrimaryPhysicalTarget": true
+          "isPrimaryPhysicalTarget": true,
+          "coverUrl": "./assets/franchise-covers/grand-theft-auto/liberty-city-stories-2005-psp-na.jpg",
+          "coverSource": "libretro-thumbnails"
         },
         {
           "id": "liberty-city-stories-2006-ps2-na",
@@ -1219,7 +1241,9 @@
           "codeStatus": "not-applicable",
           "region": "NTSC-U/C",
           "year": 2006,
-          "isPrimaryPhysicalTarget": false
+          "isPrimaryPhysicalTarget": false,
+          "coverUrl": "./assets/franchise-covers/grand-theft-auto/liberty-city-stories-2006-ps2-na.jpg",
+          "coverSource": "libretro-thumbnails"
         },
         {
           "id": "vice-city-stories-2006-psp-na",
@@ -1261,7 +1285,9 @@
           "codeStatus": "not-applicable",
           "region": "NTSC-U/C",
           "year": 2007,
-          "isPrimaryPhysicalTarget": false
+          "isPrimaryPhysicalTarget": false,
+          "coverUrl": "./assets/franchise-covers/grand-theft-auto/vice-city-stories-2007-ps2-na.jpg",
+          "coverSource": "libretro-thumbnails"
         },
         {
           "id": "gta-4-2008-x360-na",
@@ -1303,7 +1329,9 @@
           "codeStatus": "not-applicable",
           "region": "NTSC-U/C",
           "year": 2008,
-          "isPrimaryPhysicalTarget": false
+          "isPrimaryPhysicalTarget": false,
+          "coverUrl": "./assets/franchise-covers/grand-theft-auto/gta-4-2008-ps3-na.jpg",
+          "coverSource": "launchbox-gamesdb"
         },
         {
           "id": "episodes-from-liberty-city-2009-x360-na",
@@ -1323,6 +1351,8 @@
           "region": "NTSC-U/C",
           "year": 2009,
           "isPrimaryPhysicalTarget": true,
+          "coverUrl": "./assets/franchise-covers/grand-theft-auto/episodes-from-liberty-city-2009-x360-na.jpg",
+          "coverSource": "launchbox-gamesdb",
           "notes": "Los dos episodios en un disco que no necesita GTA IV para jugarse."
         },
         {
@@ -1343,6 +1373,8 @@
           "region": "NTSC-U/C",
           "year": 2010,
           "isPrimaryPhysicalTarget": false,
+          "coverUrl": "./assets/franchise-covers/grand-theft-auto/episodes-from-liberty-city-2010-ps3-na.jpg",
+          "coverSource": "launchbox-gamesdb",
           "verificationPending": true,
           "notes": "Llegó a PS3 en 2010; falta confirmar la fecha exacta contra una fuente primaria."
         },
@@ -1365,6 +1397,8 @@
           "region": "NTSC-U/C",
           "year": 2010,
           "isPrimaryPhysicalTarget": false,
+          "coverUrl": "./assets/franchise-covers/grand-theft-auto/gta-4-complete-2010-x360-na.jpg",
+          "coverSource": "launchbox-gamesdb",
           "sourceUrl": "https://www.gtabase.com/grand-theft-auto-iv/overview-iv",
           "lastVerified": "2026-12-15",
           "notes": "GTA IV y Episodes from Liberty City juntos. Salió el 26 de octubre de 2010."
@@ -1388,6 +1422,8 @@
           "region": "NTSC-U/C",
           "year": 2010,
           "isPrimaryPhysicalTarget": false,
+          "coverUrl": "./assets/franchise-covers/grand-theft-auto/gta-4-complete-2010-ps3-na.jpg",
+          "coverSource": "launchbox-gamesdb",
           "sourceUrl": "https://www.gtabase.com/grand-theft-auto-iv/overview-iv",
           "lastVerified": "2026-12-15",
           "notes": "GTA IV y Episodes from Liberty City juntos. Salió el 26 de octubre de 2010."
@@ -1408,7 +1444,9 @@
           "codeStatus": "not-applicable",
           "region": "NTSC-U/C",
           "year": 2009,
-          "isPrimaryPhysicalTarget": true
+          "isPrimaryPhysicalTarget": true,
+          "coverUrl": "./assets/franchise-covers/grand-theft-auto/chinatown-wars-2009-ds-na.jpg",
+          "coverSource": "libretro-thumbnails"
         },
         {
           "id": "chinatown-wars-2009-psp-na",
@@ -1427,7 +1465,9 @@
           "codeStatus": "not-applicable",
           "region": "NTSC-U/C",
           "year": 2009,
-          "isPrimaryPhysicalTarget": false
+          "isPrimaryPhysicalTarget": false,
+          "coverUrl": "./assets/franchise-covers/grand-theft-auto/chinatown-wars-2009-psp-na.jpg",
+          "coverSource": "libretro-thumbnails"
         },
         {
           "id": "gta-5-2013-ps3-na",
@@ -1470,6 +1510,8 @@
           "region": "NTSC-U/C",
           "year": 2013,
           "isPrimaryPhysicalTarget": false,
+          "coverUrl": "./assets/franchise-covers/grand-theft-auto/gta-5-2013-x360-na.jpg",
+          "coverSource": "launchbox-gamesdb",
           "notes": "Viene en dos discos."
         },
         {
@@ -1513,6 +1555,8 @@
           "region": "NTSC-U/C",
           "year": 2022,
           "isPrimaryPhysicalTarget": false,
+          "coverUrl": "./assets/franchise-covers/grand-theft-auto/gta-5-2022-ps5-na.jpg",
+          "coverSource": "launchbox-gamesdb",
           "sourceUrl": "https://www.videogameschronicle.com/news/the-boxed-versions-of-gta-v-have-been-dated-for-ps5-and-xbox-series-x",
           "lastVerified": "2026-12-15",
           "notes": "Versión ampliada y mejorada. El disco salió el 12 de abril de 2022, un mes después de la versión digital, e incluye GTA Online."
@@ -1537,6 +1581,8 @@
           "region": "NTSC-U/C",
           "year": 2021,
           "isPrimaryPhysicalTarget": false,
+          "coverUrl": "./assets/franchise-covers/grand-theft-auto/gta-trilogy-definitive-2021-ps4-na.jpg",
+          "coverSource": "launchbox-gamesdb",
           "sourceUrl": "https://www.gameinformer.com/2021/11/30/grand-theft-auto-the-trilogy-the-definitive-edition-receives-dozens-of-fixes-physical",
           "lastVerified": "2026-12-15",
           "notes": "Remasters de GTA III, Vice City y San Andreas. El disco se atrasó al 17 de diciembre de 2021. No encontré disco de PS5 confirmado."
@@ -1561,6 +1607,8 @@
           "region": "NTSC-U/C",
           "year": 2022,
           "isPrimaryPhysicalTarget": false,
+          "coverUrl": "./assets/franchise-covers/grand-theft-auto/gta-trilogy-definitive-2022-switch-na.jpg",
+          "coverSource": "launchbox-gamesdb",
           "sourceUrl": "https://www.nme.com/news/physical-copies-of-grand-theft-auto-the-trilogy-on-switch-need-an-add-on-download-3079700",
           "lastVerified": "2026-12-15",
           "verificationPending": true,

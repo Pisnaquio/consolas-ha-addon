@@ -102,39 +102,105 @@
   padding: 0 0 0 4px;
 }
 
+/* --- Secciones plegables ----------------------------------------------------
+   Juegos, Colecciones, Consolas y Controles arrancan plegados: la página entra
+   en una pantalla y cada resumen dice qué hay adentro (cuántos, cuánto sale,
+   una tira de tapas). Se despliega de a una, y adentro cada deseo también. */
+
+.nw-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 26px 0 0; }
+.nw-toolbar .nw-filters { margin: 0; }
+.nw-sections { display: grid; gap: 12px; margin-top: 16px; }
+
+.nw-section,
+.nw-wish { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.nw-section > summary,
+.nw-wish > summary,
+.nw-owned-box > summary,
+.nw-radar-more > summary { list-style: none; cursor: pointer; }
+.nw-section > summary::-webkit-details-marker,
+.nw-wish > summary::-webkit-details-marker,
+.nw-owned-box > summary::-webkit-details-marker,
+.nw-radar-more > summary::-webkit-details-marker { display: none; }
+
+/* El chevron: apunta a la derecha plegado, abajo desplegado. */
+.nw-section > summary::before,
+.nw-wish > summary::before,
+.nw-owned-box > summary::before,
+.nw-radar-more > summary::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 0.15s ease;
+  opacity: 0.7;
+}
+.nw-section[open] > summary::before,
+.nw-wish[open] > summary::before,
+.nw-owned-box[open] > summary::before,
+.nw-radar-more[open] > summary::before { transform: rotate(45deg); }
+
+.nw-section-summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+}
+.nw-section-main { display: grid; gap: 3px; min-width: 0; flex: 1; }
+.nw-section-title { font: 700 1.2rem "Space Grotesk", sans-serif; }
+.nw-section-meta { color: var(--warn); font: 500 0.88rem "Inter", sans-serif; }
+.nw-section-body { padding: 0 20px 18px; border-top: 1px solid var(--line); }
+.nw-section[open] > .nw-section-summary { padding-bottom: 14px; }
+.nw-section-summary:hover .nw-section-title,
+.nw-wish-summary:hover .nw-wish-title { color: var(--warn); }
+
+/* Tira de tapas del resumen. */
+.nw-strip { display: flex; align-items: center; flex: none; }
+.nw-strip-img {
+  width: 30px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 4px;
+  background: var(--surface-3);
+  border: 1px solid var(--surface);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+.nw-strip-img + .nw-strip-img { margin-left: -8px; }
+.nw-strip-more { margin-left: 6px; font: 500 0.8rem "Inter", sans-serif; color: var(--muted); }
+
 /* --- Deseos ----------------------------------------------------------------- */
 
-.nw-wishes { display: grid; gap: 16px; margin-top: 18px; }
+.nw-wishes { display: grid; gap: 10px; margin-top: 14px; }
 .nw-empty { margin-top: 20px; }
-.nw-wish {
-  position: relative;
-  padding: 18px 20px 14px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
-}
-.nw-wish::before {
+.nw-wish { position: relative; background: var(--surface-2, var(--surface)); }
+.nw-wish::after {
   content: "";
   position: absolute;
   inset: 0 auto 0 0;
   width: 3px;
   border-radius: var(--radius) 0 0 var(--radius);
   background: var(--warn);
+  pointer-events: none;
 }
-.nw-wish.is-fulfilled::before { background: var(--accent-2); }
+.nw-wish.is-fulfilled::after { background: var(--accent-2); }
 .nw-wish.is-fulfilled { opacity: 0.82; }
-.nw-wish-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
-.nw-wish-title { margin: 0; font: 700 1.2rem "Space Grotesk", sans-serif; }
-.nw-wish-note { margin: 4px 0 0; color: var(--muted); font-style: italic; }
-.nw-wish-head .muted { margin: 4px 0 0; }
-.nw-wish-progress { display: grid; justify-items: end; gap: 6px; min-width: 110px; }
-.nw-progress-value { font: 500 1.1rem "Inter", sans-serif; color: var(--warn); white-space: nowrap; }
+.nw-wish-summary { display: flex; align-items: center; gap: 14px; padding: 12px 16px 12px 18px; }
+.nw-wish-main { display: grid; gap: 2px; min-width: 0; flex: 1; }
+.nw-wish-title { font: 700 1.05rem "Space Grotesk", sans-serif; }
+.nw-wish-meta { color: var(--muted); font-size: 0.86rem; }
+.nw-wish-body { padding: 0 16px 14px 18px; }
+.nw-wish-note { margin: 2px 0 0; color: var(--muted); font-style: italic; }
+.nw-wish-progress { display: grid; justify-items: end; gap: 6px; min-width: 86px; flex: none; }
+.nw-progress-value { font: 500 1rem "Inter", sans-serif; color: var(--warn); white-space: nowrap; }
 .nw-wish.is-fulfilled .nw-progress-value { color: var(--accent-2); }
-.nw-track { width: 110px; height: 5px; border-radius: 999px; background: var(--surface-3); overflow: hidden; }
+.nw-track { width: 86px; height: 5px; border-radius: 999px; background: var(--surface-3); overflow: hidden; }
 .nw-track span { display: block; height: 100%; background: var(--accent-2); border-radius: inherit; }
 
-.nw-pieces { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+.nw-pieces { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
 .nw-piece { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; }
+.nw-piece + .nw-piece { padding-top: 10px; border-top: 1px solid var(--line); }
 .nw-piece-title { margin: 0; font-weight: 600; }
 .nw-piece-id .muted { margin: 2px 0 0; font-size: 0.86rem; }
 .nw-piece-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
@@ -148,48 +214,51 @@
 .nw-radar-results a { color: inherit; }
 .nw-radar-results .muted { margin-left: 6px; }
 
-.nw-collections { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 16px; }
-.nw-collections .eyebrow { margin: 0 4px 0 0; }
+.nw-collections { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 0; }
 
 .nw-cap { border-color: var(--warn); }
 .nw-cap h2 { margin-top: 0; }
 .nw-cap-list { list-style: none; margin: 12px 0; padding: 0; display: grid; gap: 6px; max-height: 420px; overflow-y: auto; }
 
-.nw-owned-toggle {
-  margin-top: 12px;
-  border: 0;
-  background: transparent;
+.nw-owned-box,
+.nw-radar-more { margin-top: 10px; }
+.nw-owned-box > summary,
+.nw-radar-more > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   color: var(--accent-2);
-  cursor: pointer;
-  padding: 0;
   font: 500 0.86rem inherit;
 }
+.nw-radar-more { margin-top: 4px; }
 .nw-owned { margin: 6px 0 0; padding-left: 18px; font-size: 0.88rem; }
 .nw-wish-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
 
 /* --- Consolas y controles ------------------------------------------------------ */
 
-.nw-section-title { margin: 28px 0 0; font: 700 1.05rem "Space Grotesk", sans-serif; letter-spacing: 0.02em; }
-.nw-hardware { margin-top: 8px; }
-.nw-tier { margin: 20px 0 0; font: 600 0.95rem "Inter", sans-serif; color: inherit; }
+.nw-tier { margin: 18px 0 0; font: 600 0.95rem "Inter", sans-serif; color: inherit; }
 .nw-tier .muted { font-weight: 400; margin-left: 6px; }
 .nw-tier.is-low { color: var(--accent-2); }
 .nw-tier.is-mid { color: var(--warn); }
 .nw-tier.is-high { color: var(--danger); }
-.nw-hardware .nw-wishes { grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); margin-top: 10px; }
-.nw-hw-body { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: start; }
+.nw-hw-grid-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); margin-top: 10px; }
+.nw-hw { align-self: start; }
+.nw-hw-summary { display: flex; align-items: center; gap: 14px; padding: 12px 16px 12px 18px; }
+.nw-hw-summary .nw-hw-price { margin: 2px 0 0; }
+.nw-wish > .nw-hw-summary::before { align-self: center; }
 .nw-hw-photo {
-  width: 96px;
-  height: 96px;
+  flex: none;
+  width: 72px;
+  height: 72px;
   object-fit: contain;
   border-radius: 10px;
   background: var(--surface-3);
 }
-.nw-hw-price { margin: 6px 0 0; font: 600 1rem "Inter", sans-serif; color: var(--warn); }
+.nw-hw-price { font: 600 0.95rem "Inter", sans-serif; color: var(--warn); }
 .nw-hw-price .muted { font-weight: 400; font-size: 0.82rem; }
 .nw-hw-condition { font-size: 0.84rem; }
 .nw-hw-links { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 0; }
-.nw-wish.is-reserved::before { background: var(--accent); }
+.nw-wish.is-reserved::after { background: var(--accent); }
 .nw-reserved-note { margin: 22px 0 0; color: var(--muted); font-size: 0.9rem; }
 .nw-reserved-note .btn-link { margin-left: 6px; }
 .nw-hw-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -197,12 +266,14 @@
 
 @media (max-width: 720px) {
   .nw-hw-grid { grid-template-columns: minmax(0, 1fr); }
-  .nw-hw-body { grid-template-columns: 72px minmax(0, 1fr); }
-  .nw-hw-photo { width: 72px; height: 72px; }
+  .nw-hw-photo { width: 56px; height: 56px; }
   .nw-surprise { grid-template-columns: auto minmax(0, 1fr); }
   .nw-surprise-actions { grid-column: 1 / -1; justify-content: flex-start; }
-  .nw-wish-head { flex-direction: column; }
-  .nw-wish-progress { justify-items: start; }
+  .nw-section-summary,
+  .nw-wish-summary { flex-wrap: wrap; }
+  .nw-section-summary .nw-strip,
+  .nw-wish-summary .nw-strip { order: 3; flex-basis: 100%; padding-left: 21px; }
+  .nw-section-body { padding: 0 14px 14px; }
   .nw-piece { grid-template-columns: auto minmax(0, 1fr); }
   .nw-piece-actions { grid-column: 1 / -1; justify-content: flex-start; }
   .nw-radar { grid-column: 1 / -1; }

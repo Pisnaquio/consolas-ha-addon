@@ -482,3 +482,44 @@ test("a console wish is invisible to the radar's game index", () => {
   const index = wishlist.wishIndexByGame({ hw: { id: "hw", ...hardwareInput() } });
   assert.equal(index.size, 0);
 });
+
+test("wishes are grouped into games, collections, consoles and accessories sections", () => {
+  const { wishlist } = loadRepositories();
+  const wishes = [
+    { id: "dk", kind: "games" },
+    { id: "gow", kind: "franchise" },
+    { id: "n64", kind: "hardware", hardware: { type: "console" } },
+    { id: "wavebird", kind: "hardware", hardware: { type: "controller" } },
+    { id: "vmu", kind: "hardware", hardware: { type: "accessory" } },
+    { id: "legacy" }
+  ];
+
+  const sections = wishlist.groupWishesBySection(wishes);
+
+  deepEqual(
+    sections.map((section) => [section.id, section.wishes.map((wish) => wish.id)]),
+    [
+      ["games", ["dk", "legacy"]],
+      ["collections", ["gow"]],
+      ["consoles", ["n64"]],
+      ["accessories", ["wavebird", "vmu"]]
+    ]
+  );
+});
+
+test("missing cost adds typical prices and says how many pieces had one", () => {
+  const { wishlist } = loadRepositories();
+  const wish = {
+    missing: [
+      { priceRange: { low: 20, mid: 30, high: 45 } },
+      { priceRange: { low: 10, high: 20 } },
+      { priceRange: null },
+      { priceRange: { high: 7 } }
+    ]
+  };
+
+  deepEqual(wishlist.missingCost(wish), { total: 52, priced: 3, missing: 4 });
+  deepEqual(wishlist.missingCost({ missing: [] }), { total: 0, priced: 0, missing: 0 });
+  assert.equal(wishlist.typicalPrice({ low: 10, high: 20 }), 15);
+  assert.equal(wishlist.typicalPrice(null), null);
+});

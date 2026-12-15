@@ -150,12 +150,17 @@
     return { by, at: raw?.at ? String(raw.at) : "", note: shortText(raw?.note, 240) };
   }
 
-  /** El precio típico decide el tramo: el del medio si hay rango. */
-  function budgetTier(range) {
+  /** El precio típico de un rango: el del medio si hay, si no el promedio de las puntas. */
+  function typicalPrice(range) {
     const low = cleanPrice(range?.low);
     const high = cleanPrice(range?.high);
     const mid = cleanPrice(range?.mid);
-    const typical = mid ?? (low != null && high != null ? (low + high) / 2 : low ?? high);
+    return mid ?? (low != null && high != null ? (low + high) / 2 : low ?? high);
+  }
+
+  /** El precio típico decide el tramo: el del medio si hay rango. */
+  function budgetTier(range) {
+    const typical = typicalPrice(range);
     if (typical == null) return BUDGET_TIERS.find((tier) => tier.id === "unknown");
     return BUDGET_TIERS.find((tier) => tier.max != null && typical <= tier.max);
   }
@@ -312,6 +317,45 @@
         .filter((wish) => wish.kind === "hardware" && wish.tier?.id === tier.id)
         .sort((a, b) => typical(a) - typical(b) || a.title.localeCompare(b.title))
     })).filter((group) => group.wishes.length);
+  }
+
+  /**
+   * Las secciones de la página. Sin separar, juegos, colecciones, consolas y
+   * controles quedaban en una sola tira larga y había que scrollear todo para
+   * encontrar algo.
+   */
+  const WISH_SECTIONS = [
+    { id: "games", label: "Juegos", unit: ["juego", "juegos"] },
+    { id: "collections", label: "Colecciones", unit: ["pieza", "piezas"] },
+    { id: "consoles", label: "Consolas", unit: ["consola", "consolas"] },
+    { id: "accessories", label: "Controles y accesorios", unit: ["cosa", "cosas"] }
+  ];
+
+  function wishSectionId(wish) {
+    if (wish?.kind === "franchise") return "collections";
+    if (wish?.kind === "hardware") return normalizeHardware(wish.hardware).type === "console" ? "consoles" : "accessories";
+    return "games";
+  }
+
+  function groupWishesBySection(wishes = []) {
+    return WISH_SECTIONS.map((section) => ({
+      ...section,
+      wishes: wishes.filter((wish) => wishSectionId(wish) === section.id)
+    }));
+  }
+
+  /**
+   * Cuánto sale, más o menos, lo que falta de un deseo: la suma de los precios
+   * típicos. `priced` dice cuántas piezas tenían precio, para no presentar una
+   * suma parcial como si fuera el total.
+   */
+  function missingCost(wish) {
+    const prices = (wish?.missing || []).map((entry) => typicalPrice(entry.priceRange)).filter((price) => price != null);
+    return {
+      total: Math.round(prices.reduce((sum, price) => sum + price, 0)),
+      priced: prices.length,
+      missing: (wish?.missing || []).length
+    };
   }
 
   /**
@@ -695,7 +739,11 @@
     annotateWish,
     composeModel,
     budgetTier,
+    typicalPrice,
     groupHardwareByTier,
+    wishSectionId,
+    groupWishesBySection,
+    missingCost,
     composeFromPayloads,
     hardwareTypeOptions: () => HARDWARE_TYPES.map((id) => ({ id, label: HARDWARE_TYPE_LABELS[id] })),
     hardwareConditionOptions: () => HARDWARE_CONDITIONS.map((id) => ({ id, label: HARDWARE_CONDITION_LABELS[id] })),
