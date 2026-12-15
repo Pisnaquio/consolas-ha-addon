@@ -167,7 +167,38 @@
 .nw-owned { margin: 6px 0 0; padding-left: 18px; font-size: 0.88rem; }
 .nw-wish-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
 
+/* --- Consolas y controles ------------------------------------------------------ */
+
+.nw-section-title { margin: 28px 0 0; font: 700 1.05rem "Space Grotesk", sans-serif; letter-spacing: 0.02em; }
+.nw-hardware { margin-top: 8px; }
+.nw-tier { margin: 20px 0 0; font: 600 0.95rem "Inter", sans-serif; color: inherit; }
+.nw-tier .muted { font-weight: 400; margin-left: 6px; }
+.nw-tier.is-low { color: var(--accent-2); }
+.nw-tier.is-mid { color: var(--warn); }
+.nw-tier.is-high { color: var(--danger); }
+.nw-hardware .nw-wishes { grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); margin-top: 10px; }
+.nw-hw-body { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: start; }
+.nw-hw-photo {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  border-radius: 10px;
+  background: var(--surface-3);
+}
+.nw-hw-price { margin: 6px 0 0; font: 600 1rem "Inter", sans-serif; color: var(--warn); }
+.nw-hw-price .muted { font-weight: 400; font-size: 0.82rem; }
+.nw-hw-condition { font-size: 0.84rem; }
+.nw-hw-links { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 0; }
+.nw-wish.is-reserved::before { background: var(--accent); }
+.nw-reserved-note { margin: 22px 0 0; color: var(--muted); font-size: 0.9rem; }
+.nw-reserved-note .btn-link { margin-left: 6px; }
+.nw-hw-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.nw-field-wide { grid-column: 1 / -1; }
+
 @media (max-width: 720px) {
+  .nw-hw-grid { grid-template-columns: minmax(0, 1fr); }
+  .nw-hw-body { grid-template-columns: 72px minmax(0, 1fr); }
+  .nw-hw-photo { width: 72px; height: 72px; }
   .nw-surprise { grid-template-columns: auto minmax(0, 1fr); }
   .nw-surprise-actions { grid-column: 1 / -1; justify-content: flex-start; }
   .nw-wish-head { flex-direction: column; }

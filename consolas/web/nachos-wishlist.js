@@ -40,6 +40,8 @@
   // Al llegar al techo de búsquedas activas, el dueño elige cuáles borrar.
   // `target` es lo que se quería hacer: crear la de una pieza o reanudar una.
   let capPicker = null;
+  // Lo reservado como regalo no se muestra hasta que el dueño lo pida.
+  let showReserved = false;
   const openOwned = new Set();
 
   const escapeHtml = (value = "") =>
@@ -226,7 +228,9 @@
     const summary = totals.wishes
       ? `${totals.pending} ${totals.pending === 1 ? "deseo pendiente" : "deseos pendientes"} · ${totals.missingPieces} ${
           totals.missingPieces === 1 ? "pieza que te falta" : "piezas que te faltan"
-        }${totals.fulfilled ? ` · ${totals.fulfilled} ${totals.fulfilled === 1 ? "cumplido" : "cumplidos"}` : ""}`
+        }${totals.fulfilled ? ` · ${totals.fulfilled} ${totals.fulfilled === 1 ? "cumplido" : "cumplidos"}` : ""}${
+          totals.reserved ? ` · ${totals.reserved} ${totals.reserved === 1 ? "reservado" : "reservados"} como regalo` : ""
+        }`
       : "Todavía no agregaste ningún deseo.";
     return `<header class="detail-hero nw-hero">
       <p class="eyebrow">Deseos de verdad</p>
@@ -279,6 +283,29 @@
 
   // --- Editor (alta y edición) -----------------------------------------------
 
+  function emptyHardwareDraft() {
+    return { type: "console", consoleId: "", platform: "", edition: "", condition: "cib-preferred", priceLow: "", priceHigh: "", priceNote: "", imageUrl: "", link1: "", link2: "" };
+  }
+
+  function hardwareDraft(hardware) {
+    if (!hardware) return emptyHardwareDraft();
+    const [link1, link2] = hardware.links || [];
+    const price = (value) => (value == null ? "" : String(value));
+    return {
+      type: hardware.type,
+      consoleId: hardware.consoleId,
+      platform: hardware.platform,
+      edition: hardware.edition,
+      condition: hardware.condition,
+      priceLow: price(hardware.priceLow),
+      priceHigh: price(hardware.priceHigh),
+      priceNote: hardware.priceNote,
+      imageUrl: hardware.imageUrl,
+      link1: link1?.url || "",
+      link2: link2?.url || ""
+    };
+  }
+
   function openEditor(wish = null) {
     editor = wish
       ? {
@@ -288,12 +315,66 @@
           note: wish.note,
           franchiseId: wish.franchiseId,
           items: wish.kind === "games" ? wish.entries.map((entry) => ({ ...entry })) : [],
+          hardware: hardwareDraft(wish.hardware),
           query: ""
         }
-      : { id: "", kind: "games", title: "", note: "", franchiseId: "", items: [], query: "" };
+      : { id: "", kind: "games", title: "", note: "", franchiseId: "", items: [], hardware: emptyHardwareDraft(), query: "" };
     surprise = null;
     render();
     root.querySelector(editor.kind === "games" ? "[data-editor-query]" : "[data-editor-title]")?.focus();
+  }
+
+  /** El texto del botón sale del sitio: «Ver en eBay», «Ver en PlayStation». */
+  function linkLabel(url) {
+    const host = String(url || "").replace(/^https?:\/\//i, "").split(/[/?#]/)[0].replace(/^www\./, "").toLowerCase();
+    const known = { "ebay.com": "eBay", "playstation.com": "PlayStation", "direct.playstation.com": "PlayStation Direct", "nintendo.com": "Nintendo", "amazon.com": "Amazon" };
+    const name = known[host] || Object.entries(known).find(([domain]) => host.endsWith(`.${domain}`))?.[1] || host;
+    return name ? `Ver en ${name}` : "Ver link";
+  }
+
+  function hardwareFields() {
+    const hw = editor.hardware;
+    const option = (value, label, current) =>
+      `<option value="${escapeHtml(value)}"${value === current ? " selected" : ""}>${escapeHtml(label)}</option>`;
+    const consoles = Object.values(model.consolesById || {}).sort((a, b) => String(a.nombre).localeCompare(String(b.nombre)));
+    return `<div class="nw-hw-grid">
+      <label class="nw-field">Qué es
+        <select data-hw-field="type">${wishlist.hardwareTypeOptions().map((item) => option(item.id, item.label, hw.type)).join("")}</select>
+      </label>
+      <label class="nw-field">Consola de la colección (opcional)
+        <select data-hw-field="consoleId">
+          ${option("", "Ninguna o no está", hw.consoleId)}
+          ${consoles.map((item) => option(item.id, item.nombre, hw.consoleId)).join("")}
+        </select>
+      </label>
+      <label class="nw-field">Plataforma, si no está en la lista
+        <input type="text" data-hw-field="platform" value="${escapeHtml(hw.platform)}" placeholder="Xbox original" maxlength="80" />
+      </label>
+      <label class="nw-field">Edición o color
+        <input type="text" data-hw-field="edition" value="${escapeHtml(hw.edition)}" placeholder="Jungle Green" maxlength="120" />
+      </label>
+      <label class="nw-field">Precio desde (USD, sin envío)
+        <input type="number" min="0" step="1" inputmode="decimal" data-hw-field="priceLow" value="${escapeHtml(hw.priceLow)}" />
+      </label>
+      <label class="nw-field">Precio hasta (USD, sin envío)
+        <input type="number" min="0" step="1" inputmode="decimal" data-hw-field="priceHigh" value="${escapeHtml(hw.priceHigh)}" />
+      </label>
+      <label class="nw-field nw-field-wide">Estado
+        <select data-hw-field="condition">${wishlist.hardwareConditionOptions().map((item) => option(item.id, item.label, hw.condition)).join("")}</select>
+      </label>
+      <label class="nw-field nw-field-wide">Link principal
+        <input type="url" data-hw-field="link1" value="${escapeHtml(hw.link1)}" placeholder="https://www.ebay.com/sch/…" />
+      </label>
+      <label class="nw-field nw-field-wide">Otro link (opcional)
+        <input type="url" data-hw-field="link2" value="${escapeHtml(hw.link2)}" />
+      </label>
+      <label class="nw-field nw-field-wide">Foto (link, opcional)
+        <input type="url" data-hw-field="imageUrl" value="${escapeHtml(hw.imageUrl)}" placeholder="Si queda vacío, usa la foto de la consola" />
+      </label>
+      <label class="nw-field nw-field-wide">Sobre el precio (opcional)
+        <input type="text" data-hw-field="priceNote" value="${escapeHtml(hw.priceNote)}" placeholder="Ventas en eBay EE.UU., diciembre 2026" maxlength="240" />
+      </label>
+    </div>`;
   }
 
   function selectedChips() {
@@ -332,17 +413,20 @@
     return `<section class="detail-block nw-editor" aria-label="${editor.id ? "Editar deseo" : "Nuevo deseo"}">
       <div class="nw-editor-head">
         <h2>${editor.id ? "Editar deseo" : "Nuevo deseo"}</h2>
-        ${
-          franchiseOptions.length
-            ? `<div class="pill-group" role="group" aria-label="Qué tipo de deseo">
-                <button class="pill${editor.kind === "games" ? " is-active" : ""}" type="button" data-editor-kind="games">Juegos</button>
-                <button class="pill${editor.kind === "franchise" ? " is-active" : ""}" type="button" data-editor-kind="franchise">Colección temática</button>
-              </div>`
-            : ""
-        }
+        <div class="pill-group" role="group" aria-label="Qué tipo de deseo">
+          <button class="pill${editor.kind === "games" ? " is-active" : ""}" type="button" data-editor-kind="games">Juegos</button>
+          ${
+            franchiseOptions.length
+              ? `<button class="pill${editor.kind === "franchise" ? " is-active" : ""}" type="button" data-editor-kind="franchise">Colección temática</button>`
+              : ""
+          }
+          <button class="pill${editor.kind === "hardware" ? " is-active" : ""}" type="button" data-editor-kind="hardware">Consola o control</button>
+        </div>
       </div>
       ${
-        editor.kind === "games"
+        editor.kind === "hardware"
+          ? hardwareFields()
+          : editor.kind === "games"
           ? `<label class="nw-field">Buscar juegos
               <input type="search" data-editor-query value="${escapeHtml(editor.query)}" placeholder="donkey snes" autocomplete="off" />
             </label>
@@ -363,7 +447,7 @@
       }
       <label class="nw-field">Nombre del deseo
         <input type="text" data-editor-title value="${escapeHtml(editor.title)}" placeholder="${
-          editor.kind === "games" ? "Todos los Donkey Kong de Super Nintendo" : "Colección God of War"
+          editor.kind === "games" ? "Todos los Donkey Kong de Super Nintendo" : editor.kind === "hardware" ? "Nintendo 64 Jungle Green" : "Colección God of War"
         }" maxlength="120" />
       </label>
       <label class="nw-field">Nota (opcional)
@@ -394,6 +478,21 @@
     return editor.items.length === 1 ? editor.items[0].title : "";
   }
 
+  function hardwareInput(hw) {
+    return {
+      type: hw.type,
+      consoleId: hw.consoleId,
+      platform: hw.platform,
+      edition: hw.edition,
+      condition: hw.condition,
+      priceLow: hw.priceLow,
+      priceHigh: hw.priceHigh,
+      priceNote: hw.priceNote,
+      imageUrl: hw.imageUrl,
+      links: [hw.link1, hw.link2].filter((url) => String(url || "").trim()).map((url) => ({ label: linkLabel(url), url: url.trim() }))
+    };
+  }
+
   function saveEditor() {
     const input = {
       id: editor.id || undefined,
@@ -401,7 +500,8 @@
       title: editorTitleDefault(),
       note: editor.note,
       franchiseId: editor.franchiseId,
-      items: editor.items.map((item) => ({ consoleId: item.consoleId, gameId: item.gameId }))
+      items: editor.items.map((item) => ({ consoleId: item.consoleId, gameId: item.gameId })),
+      hardware: editor.kind === "hardware" ? hardwareInput(editor.hardware) : undefined
     };
     const editing = Boolean(editor.id);
     perform(
@@ -443,7 +543,63 @@
     </li>`;
   }
 
+  function hardwarePrice(range) {
+    if (!range) return "";
+    const { low, high } = range;
+    if (low != null && high != null) return low === high ? `USD ${low}` : `USD ${low}–${high}`;
+    return `USD ${low ?? high}`;
+  }
+
+  function hardwareCard(wish) {
+    const entry = wish.entries[0];
+    const day = (value) => String(value || "").slice(0, 10);
+    const meta = [entry.hardwareTypeLabel, entry.platform, entry.edition].filter(Boolean).join(" · ");
+    const price = hardwarePrice(entry.priceRange);
+    return `<article class="nw-wish nw-hw${wish.fulfilled ? " is-fulfilled" : ""}${wish.reserved ? " is-reserved" : ""}">
+      <div class="nw-hw-body">
+        <img class="nw-hw-photo" src="${escapeHtml(entry.coverUrl)}" alt="" loading="lazy" />
+        <div class="nw-piece-id">
+          <h2 class="nw-wish-title">${escapeHtml(wish.title)}</h2>
+          ${meta ? `<p class="muted">${escapeHtml(meta)}</p>` : ""}
+          ${price ? `<p class="nw-hw-price">${escapeHtml(price)} <span class="muted">sin envío</span></p>` : ""}
+          <p class="muted nw-hw-condition">${escapeHtml(entry.conditionLabel)}</p>
+          ${entry.priceNote ? `<p class="muted nw-hint">${escapeHtml(entry.priceNote)}</p>` : ""}
+          ${wish.note ? `<p class="nw-wish-note">${escapeHtml(wish.note)}</p>` : ""}
+          ${
+            wish.reserved
+              ? `<p class="nw-tag">🎁 Reservado por ${escapeHtml(wish.reservation.by)}${
+                  wish.reservation.note ? ` · ${escapeHtml(wish.reservation.note)}` : ""
+                }</p>`
+              : ""
+          }
+          ${wish.fulfilled ? `<p class="nw-tag">Ya lo tenés${entry.acquiredAt ? ` desde ${escapeHtml(day(entry.acquiredAt))}` : ""}</p>` : ""}
+          ${
+            entry.links.length
+              ? `<p class="nw-hw-links">${entry.links
+                  .map(
+                    (link) =>
+                      `<a class="btn-link" href="${escapeHtml(link.url)}" target="_blank" rel="noreferrer noopener">${escapeHtml(link.label || "Ver link")}</a>`
+                  )
+                  .join("")}</p>`
+              : ""
+          }
+        </div>
+      </div>
+      <footer class="nw-wish-actions">
+        ${
+          wish.fulfilled
+            ? ""
+            : `<button class="btn-link" type="button" data-hw-acquired="${escapeHtml(wish.id)}"${busy ? " disabled" : ""}>Ya lo tengo</button>`
+        }
+        ${wish.reserved ? `<button class="btn-link" type="button" data-unreserve="${escapeHtml(wish.id)}"${busy ? " disabled" : ""}>Quitar reserva</button>` : ""}
+        <button class="btn-link" type="button" data-edit-wish="${escapeHtml(wish.id)}">Editar</button>
+        <button class="btn-link" type="button" data-delete-wish="${escapeHtml(wish.id)}">Borrar deseo</button>
+      </footer>
+    </article>`;
+  }
+
   function wishCard(wish) {
+    if (wish.kind === "hardware") return hardwareCard(wish);
     const percent = wish.total ? Math.round((wish.owned / wish.total) * 100) : 0;
     const owned = wish.entries.filter((entry) => entry.owned);
     const showOwned = openOwned.has(wish.id);
@@ -507,16 +663,50 @@
   function wishesSection() {
     if (!model.wishes.length) {
       return `<section class="detail-block nw-empty">
-        <p>Agregá lo que de verdad querés: un juego puntual, todos los de una saga en una consola, o una colección temática entera.</p>
+        <p>Agregá lo que de verdad querés: un juego puntual, todos los de una saga en una consola, una colección temática entera, o una consola o un control.</p>
       </section>`;
     }
-    const visible = model.wishes.filter((wish) =>
-      filter === "all" ? true : filter === "fulfilled" ? wish.fulfilled : !wish.fulfilled
+    const visible = model.wishes.filter(
+      (wish) =>
+        (filter === "all" ? true : filter === "fulfilled" ? wish.fulfilled : !wish.fulfilled) &&
+        (showReserved || wish.fulfilled || !wish.reserved)
     );
+    const notice = reservedNotice();
     if (!visible.length) {
-      return `<p class="muted nw-hint">${filter === "fulfilled" ? "Todavía no cumpliste ningún deseo." : "No te falta nada. Hora de desear algo nuevo."}</p>`;
+      return `${notice}<p class="muted nw-hint">${filter === "fulfilled" ? "Todavía no cumpliste ningún deseo." : "No te falta nada. Hora de desear algo nuevo."}</p>`;
     }
-    return `<section class="nw-wishes">${visible.map(wishCard).join("")}</section>`;
+    const games = visible.filter((wish) => wish.kind !== "hardware");
+    const tiers = wishlist.groupHardwareByTier(visible);
+    const gamesBlock = games.length
+      ? `${tiers.length ? `<h2 class="nw-section-title">Juegos</h2>` : ""}<section class="nw-wishes">${games.map(wishCard).join("")}</section>`
+      : "";
+    const hardwareBlock = tiers.length
+      ? `<section class="nw-hardware" aria-label="Consolas y controles">
+          <h2 class="nw-section-title">Consolas y controles</h2>
+          ${tiers
+            .map(
+              (tier) => `<h3 class="nw-tier is-${escapeHtml(tier.id)}">${escapeHtml(tier.label)}${
+                tier.detail ? ` <span class="muted">${escapeHtml(tier.detail)}</span>` : ""
+              }</h3>
+              <div class="nw-wishes">${tier.wishes.map(wishCard).join("")}</div>`
+            )
+            .join("")}
+        </section>`
+      : "";
+    return `${notice}${gamesBlock}${hardwareBlock}`;
+  }
+
+  /** Lo reservado se esconde para no arruinar la sorpresa, pero se avisa que existe. */
+  function reservedNotice() {
+    const count = model.totals.reserved;
+    if (!count) return "";
+    return `<p class="nw-reserved-note">${
+      showReserved
+        ? `Estás viendo ${count === 1 ? "el deseo reservado" : `los ${count} deseos reservados`} como regalo.`
+        : `🎁 ${count === 1 ? "Hay un deseo reservado" : `Hay ${count} deseos reservados`} como regalo y no ${
+            count === 1 ? "se muestra" : "se muestran"
+          }, para no arruinar la sorpresa. Antes de comprarte algo de esta lista, consultá.`
+    } <button class="btn-link" type="button" data-action="toggle-reserved">${showReserved ? "Volver a esconder" : "Mostrar igual"}</button></p>`;
   }
 
   // --- Render y eventos --------------------------------------------------------
@@ -624,6 +814,11 @@
       root.querySelector("[data-editor-note]")?.addEventListener("input", (event) => {
         editor.note = event.target.value;
       });
+      each("[data-hw-field]", (field) =>
+        field.addEventListener(field.tagName === "SELECT" ? "change" : "input", () => {
+          editor.hardware[field.dataset.hwField] = field.value;
+        })
+      );
       root.querySelector('[data-action="save-wish"]')?.addEventListener("click", saveEditor);
       root.querySelector('[data-action="cancel-editor"]')?.addEventListener("click", () => {
         editor = null;
@@ -632,6 +827,32 @@
       bindEditorLists();
     }
 
+    root.querySelector('[data-action="toggle-reserved"]')?.addEventListener("click", () => {
+      showReserved = !showReserved;
+      render();
+    });
+    each("[data-hw-acquired]", (button) =>
+      button.addEventListener("click", () => {
+        const wish = findWish(button.dataset.hwAcquired);
+        if (!wish || !window.confirm(`¿Ya tenés ${wish.title}? El deseo queda cumplido.`)) return;
+        perform(
+          `Marcando ${wish.title}…`,
+          async () => wishlist.markHardwareAcquired(wish.id, { wishesById: model.wishesById }),
+          `${wish.title} quedó cumplido.`
+        );
+      })
+    );
+    each("[data-unreserve]", (button) =>
+      button.addEventListener("click", () => {
+        const wish = findWish(button.dataset.unreserve);
+        if (!wish || !window.confirm(`¿Quitar la reserva de ${wish.title}? Vuelve a quedar libre para regalar.`)) return;
+        perform(
+          "Quitando la reserva…",
+          async () => wishlist.setReservation(wish.id, null, { wishesById: model.wishesById }),
+          "Reserva quitada."
+        );
+      })
+    );
     each("[data-filter]", (button) =>
       button.addEventListener("click", () => {
         filter = button.dataset.filter;
@@ -655,7 +876,8 @@
     each("[data-delete-wish]", (button) =>
       button.addEventListener("click", () => {
         const wish = findWish(button.dataset.deleteWish);
-        if (!wish || !window.confirm(`¿Borrar el deseo «${wish.title}»? Los juegos no se tocan.`)) return;
+        const keeps = wish?.kind === "hardware" ? "" : " Los juegos no se tocan.";
+        if (!wish || !window.confirm(`¿Borrar el deseo «${wish.title}»?${keeps}`)) return;
         perform("Borrando deseo…", async () => wishlist.deleteWish(wish.id), "Deseo borrado.");
       })
     );

@@ -360,3 +360,125 @@ test("Para mí groups feed items under the wish whose game they found, in feed o
   );
   deepEqual(rest.map((item) => item.id), ["lot", "dkc-gba"], "otra consola no es el mismo deseo");
 });
+
+// --- Consolas y controles ---------------------------------------------------------
+
+const hardwareInput = (overrides = {}) => ({
+  kind: "hardware",
+  title: "Nintendo 64 Jungle Green",
+  hardware: {
+    type: "console",
+    consoleId: "n64",
+    edition: "Jungle Green",
+    priceLow: 180,
+    priceHigh: 115,
+    links: [{ label: "Ver en eBay", url: "https://www.ebay.com/sch/i.html?_nkw=n64+jungle+green" }],
+    ...overrides
+  }
+});
+
+test("a console wish keeps its link, price range and the owner's default condition", () => {
+  const { wishlist, state } = loadRepositories();
+
+  const wish = wishlist.saveWish(hardwareInput(), { wishesById: {} });
+  const stored = state.user.detailEditsById["wishlist:personal"].wishesById[wish.id];
+
+  assert.equal(stored.kind, "hardware");
+  deepEqual(stored.items, []);
+  assert.equal(stored.hardware.condition, "cib-preferred");
+  // El rango llegó dado vuelta: se guarda de menor a mayor.
+  assert.equal(stored.hardware.priceLow, 115);
+  assert.equal(stored.hardware.priceHigh, 180);
+  assert.equal(stored.hardware.links[0].url, "https://www.ebay.com/sch/i.html?_nkw=n64+jungle+green");
+  assert.equal(stored.reservation, null);
+});
+
+test("a console wish refuses links that are not plain http(s)", () => {
+  const { wishlist } = loadRepositories();
+  for (const url of ["javascript:alert(1)", "https://user:pass@example.com/x", "ftp://example.com/x", "www.ebay.com"]) {
+    assert.throws(
+      () => wishlist.saveWish(hardwareInput({ links: [{ url }] }), { wishesById: {} }),
+      /http/,
+      `${url} debería rechazarse`
+    );
+  }
+  assert.throws(() => wishlist.saveWish(hardwareInput({ imageUrl: "javascript:alert(1)" }), { wishesById: {} }), /imagen/);
+  assert.throws(() => wishlist.saveWish(hardwareInput({ priceLow: "barato" }), { wishesById: {} }), /número/);
+  const local = wishlist.normalizeWish({ kind: "hardware", hardware: { imageUrl: "./assets/photos/../../secret" } });
+  assert.equal(local.hardware.imageUrl, "");
+});
+
+test("a console wish uses the console photo when it has none, and lands in its budget tier", () => {
+  const { wishlist } = loadRepositories();
+  const wishesById = {
+    cheap: { id: "cheap", kind: "hardware", title: "Control N64 Gold", hardware: { type: "controller", consoleId: "n64", priceLow: 30, priceHigh: 48 } },
+    pricey: { id: "pricey", kind: "hardware", title: "N64 Pikachu", hardware: { consoleId: "n64", edition: "Pikachu", priceLow: 290, priceHigh: 400 } },
+    plain: { id: "plain", kind: "hardware", title: "Nintendo 64", hardware: { consoleId: "n64" } },
+    middle: { id: "middle", kind: "hardware", title: "Sega Dreamcast", hardware: { platform: "Sega Dreamcast", priceLow: 150, priceHigh: 250, imageUrl: "https://upload.wikimedia.org/dc.png" } },
+    unknown: { id: "unknown", kind: "hardware", title: "Xbox original", hardware: { platform: "Xbox" } }
+  };
+  const model = wishlist.composeModel({
+    wishesById,
+    consolesById: { n64: { id: "n64", nombre: "Nintendo 64", fotos: ["https://upload.wikimedia.org/n64.png"] } }
+  });
+
+  const byId = Object.fromEntries(model.wishes.map((wish) => [wish.id, wish]));
+  // Sólo la consola común toma la foto del catálogo; un control o una edición de color, no.
+  assert.equal(byId.plain.entries[0].coverUrl, "https://upload.wikimedia.org/n64.png");
+  assert.equal(byId.cheap.entries[0].coverUrl, "./assets/photos/game-placeholder.svg");
+  assert.equal(byId.pricey.entries[0].coverUrl, "./assets/photos/game-placeholder.svg");
+  assert.equal(byId.cheap.entries[0].platform, "Nintendo 64");
+  assert.equal(byId.middle.entries[0].coverUrl, "https://upload.wikimedia.org/dc.png");
+  assert.equal(byId.unknown.entries[0].coverUrl, "./assets/photos/game-placeholder.svg");
+  // Dreamcast: típico (150+250)/2 = 200 → regalo importante.
+  deepEqual(
+    wishlist.groupHardwareByTier(model.wishes).map((group) => [group.id, group.wishes.map((wish) => wish.id)]),
+    [["low", ["cheap"]], ["high", ["middle", "pricey"]], ["unknown", ["plain", "unknown"]]]
+  );
+  assert.equal(model.totals.missingPieces, 5);
+});
+
+test("a reserved wish is counted, never drawn as a surprise, and survives an edit", () => {
+  const { wishlist, state } = loadRepositories();
+  const wish = wishlist.saveWish(hardwareInput(), { wishesById: {} });
+  const read = () => state.user.detailEditsById["wishlist:personal"].wishesById;
+
+  wishlist.setReservation(wish.id, { by: "Fio", note: "Para Reyes" }, { wishesById: read(), now: new Date("2026-12-14T12:00:00Z") });
+  assert.equal(read()[wish.id].reservation.by, "Fio");
+  assert.equal(read()[wish.id].reservation.at, "2026-12-14T12:00:00.000Z");
+
+  const model = wishlist.composeModel({ wishesById: read() });
+  assert.equal(model.totals.reserved, 1);
+  assert.equal(wishlist.pickSurprise(model, () => 0), null);
+
+  wishlist.saveWish({ ...hardwareInput(), id: wish.id, title: "N64 Jungle Green" }, { wishesById: read() });
+  assert.equal(read()[wish.id].title, "N64 Jungle Green");
+  assert.equal(read()[wish.id].reservation.by, "Fio");
+
+  assert.throws(() => wishlist.setReservation(wish.id, { by: "  " }, { wishesById: read() }), /nombre/);
+  wishlist.setReservation(wish.id, null, { wishesById: read() });
+  assert.equal(read()[wish.id].reservation, null);
+});
+
+test("«Ya lo tengo» fulfils a console wish, keeps the date on edit and frees its reservation", () => {
+  const { wishlist, state } = loadRepositories();
+  const wish = wishlist.saveWish(hardwareInput(), { wishesById: {} });
+  const read = () => state.user.detailEditsById["wishlist:personal"].wishesById;
+  wishlist.setReservation(wish.id, { by: "Fio" }, { wishesById: read() });
+
+  wishlist.markHardwareAcquired(wish.id, { wishesById: read(), now: new Date("2027-01-06T10:00:00Z") });
+  wishlist.saveWish({ ...hardwareInput(), id: wish.id }, { wishesById: read() });
+
+  const model = wishlist.composeModel({ wishesById: read() });
+  assert.equal(model.wishes[0].fulfilled, true);
+  assert.equal(model.wishes[0].entries[0].acquiredAt, "2027-01-06T10:00:00.000Z");
+  assert.equal(model.wishes[0].reserved, false);
+  assert.equal(model.totals.fulfilled, 1);
+  assert.throws(() => wishlist.markHardwareAcquired("nope", { wishesById: read() }), /consola/);
+});
+
+test("a console wish is invisible to the radar's game index", () => {
+  const { wishlist } = loadRepositories();
+  const index = wishlist.wishIndexByGame({ hw: { id: "hw", ...hardwareInput() } });
+  assert.equal(index.size, 0);
+});

@@ -8,13 +8,22 @@
    * calibración del radar usó para marcar el top de cada consola) ni de
    * ningún ranking: existe sólo si el dueño lo agregó.
    *
-   * Dos formas de deseo:
+   * Tres formas de deseo:
    * - `games`: uno o más juegos con nombre propio. Cada juego es una
    *   referencia `{ consoleId, gameId }` al juego real (de catálogo o manual):
    *   si ya lo tenés se lee del estado real, nunca de una copia.
    * - `franchise`: una colección temática entera. Las piezas son los
    *   lanzamientos físicos principales del tracker de franquicias, y el
    *   progreso es su «estantería física».
+   * - `hardware`: una consola, un control o un accesorio puntual (una
+   *   Dreamcast, una N64 Jungle Green, un WaveBird). No es una consola de la
+   *   colección ni un juego del catálogo: es una pieza con nombre, link,
+   *   rango de precio y estado preferido, para que quien quiera regalar algo
+   *   sepa qué buscar. Se cumple con «Ya lo tengo», que guarda la fecha.
+   *
+   * Cualquier deseo puede quedar reservado (`reservation`): alguien avisó que
+   * lo regala. La página lo esconde por defecto, para no arruinar la sorpresa,
+   * y el sorteo de «Elegime un regalo» nunca lo elige.
    *
    * Lo que se persiste es sólo la lista de deseos, por
    * `CollectionRepository.persistPersonalWish`. Nada de esta capa escribe
@@ -25,7 +34,25 @@
   const GAMES_URL = "./data/console-games.json";
   const FRANCHISES_URL = "./data/franchise-collections.json";
   const FALLBACK_COVER = "./assets/photos/game-placeholder.svg";
-  const WISH_KINDS = ["games", "franchise"];
+  const WISH_KINDS = ["games", "franchise", "hardware"];
+  const HARDWARE_TYPES = ["console", "controller", "accessory"];
+  const HARDWARE_TYPE_LABELS = { console: "Consola", controller: "Control", accessory: "Accesorio" };
+  // El dueño prefiere completo en caja, pero sin pagar cualquier cosa por la
+  // caja: por eso el estado por defecto es «CIB preferido, suelta vale».
+  const HARDWARE_CONDITIONS = ["cib-preferred", "loose-ok", "cib-only"];
+  const HARDWARE_CONDITION_LABELS = {
+    "cib-preferred": "Completa en caja si el precio da; suelta funcionando también vale",
+    "loose-ok": "Suelta y funcionando alcanza",
+    "cib-only": "Tiene que venir completa en caja"
+  };
+  // Tramos de presupuesto para regalar, sobre el precio típico en dólares.
+  const BUDGET_TIERS = [
+    { id: "low", label: "Accesible", detail: "hasta USD 50", max: 50 },
+    { id: "mid", label: "Medio", detail: "USD 50 a 150", max: 150 },
+    { id: "high", label: "Regalo importante", detail: "más de USD 150", max: Infinity },
+    { id: "unknown", label: "Sin precio de referencia", detail: "", max: null }
+  ];
+  const MAX_HARDWARE_LINKS = 4;
 
   function repo() {
     const value = window.CollectionRepository;
@@ -58,9 +85,109 @@
       kind,
       items: kind === "games" ? items : [],
       franchiseId: kind === "franchise" ? String(raw?.franchiseId || "") : "",
+      hardware: kind === "hardware" ? normalizeHardware(raw?.hardware) : null,
+      reservation: normalizeReservation(raw?.reservation),
       note: String(raw?.note || "").trim(),
       createdAt: raw?.createdAt || "",
       updatedAt: raw?.updatedAt || ""
+    };
+  }
+
+  const shortText = (value, max) => String(value ?? "").trim().slice(0, max);
+
+  /**
+   * Sólo links http(s) sin credenciales: el deseo se muestra como link
+   * clickeable y lo lee otro agente, así que nada de `javascript:` ni
+   * `usuario:clave@`.
+   */
+  function cleanUrl(value) {
+    const text = String(value ?? "").trim();
+    if (!/^https?:\/\/[^\s/?#]+[^\s]*$/i.test(text)) return "";
+    const authority = text.replace(/^https?:\/\//i, "").split(/[/?#]/)[0];
+    return authority.includes("@") ? "" : text;
+  }
+
+  /** Una imagen puede ser un link http(s) o una ruta propia de la app (`./assets/…`, `./api/media/…`). */
+  function cleanImageUrl(value) {
+    const text = String(value ?? "").trim();
+    if (/^\.\/(assets|api\/media)\/[^\s]+$/.test(text) && !text.includes("..")) return text;
+    return cleanUrl(text);
+  }
+
+  function cleanPrice(value) {
+    if (value === null || value === undefined || value === "") return null;
+    const number = Number(value);
+    return Number.isFinite(number) && number >= 0 ? Math.round(number * 100) / 100 : null;
+  }
+
+  function normalizeHardware(raw = {}) {
+    let priceLow = cleanPrice(raw?.priceLow);
+    let priceHigh = cleanPrice(raw?.priceHigh);
+    if (priceLow != null && priceHigh != null && priceLow > priceHigh) [priceLow, priceHigh] = [priceHigh, priceLow];
+    const links = (Array.isArray(raw?.links) ? raw.links : [])
+      .map((link) => ({ label: shortText(link?.label, 60), url: cleanUrl(link?.url) }))
+      .filter((link) => link.url)
+      .slice(0, MAX_HARDWARE_LINKS);
+    return {
+      type: HARDWARE_TYPES.includes(raw?.type) ? raw.type : "console",
+      consoleId: shortText(raw?.consoleId, 60),
+      platform: shortText(raw?.platform, 80),
+      edition: shortText(raw?.edition, 120),
+      condition: HARDWARE_CONDITIONS.includes(raw?.condition) ? raw.condition : "cib-preferred",
+      priceLow,
+      priceHigh,
+      priceNote: shortText(raw?.priceNote, 240),
+      imageUrl: cleanImageUrl(raw?.imageUrl),
+      links,
+      acquiredAt: raw?.acquiredAt ? String(raw.acquiredAt) : ""
+    };
+  }
+
+  /** Una reserva sin nombre no dice nada: se descarta. */
+  function normalizeReservation(raw) {
+    const by = shortText(raw?.by, 60);
+    if (!by) return null;
+    return { by, at: raw?.at ? String(raw.at) : "", note: shortText(raw?.note, 240) };
+  }
+
+  /** El precio típico decide el tramo: el del medio si hay rango. */
+  function budgetTier(range) {
+    const low = cleanPrice(range?.low);
+    const high = cleanPrice(range?.high);
+    const mid = cleanPrice(range?.mid);
+    const typical = mid ?? (low != null && high != null ? (low + high) / 2 : low ?? high);
+    if (typical == null) return BUDGET_TIERS.find((tier) => tier.id === "unknown");
+    return BUDGET_TIERS.find((tier) => tier.max != null && typical <= tier.max);
+  }
+
+  function annotateHardwareEntry(wish, { consolesById }) {
+    const hardware = wish.hardware || normalizeHardware();
+    const consoleEntry = hardware.consoleId ? consolesById?.[hardware.consoleId] : null;
+    const priceRange =
+      hardware.priceLow == null && hardware.priceHigh == null ? null : { low: hardware.priceLow, mid: null, high: hardware.priceHigh };
+    const owned = Boolean(hardware.acquiredAt);
+    return {
+      key: `hardware/${wish.id}`,
+      source: "hardware",
+      consoleId: hardware.consoleId,
+      exists: true,
+      title: wish.title,
+      platform: hardware.platform || consoleEntry?.nombre || "",
+      // La foto de la consola del catálogo sólo sirve para la consola común:
+      // una N64 Jungle Green o un control con la foto de la consola gris
+      // mostrarían otra cosa. Mejor el placeholder que una foto equivocada.
+      coverUrl: hardware.imageUrl || (hardware.type === "console" && !hardware.edition ? consoleEntry?.fotos?.[0] : "") || FALLBACK_COVER,
+      priceRange,
+      hardwareType: hardware.type,
+      hardwareTypeLabel: HARDWARE_TYPE_LABELS[hardware.type],
+      edition: hardware.edition,
+      condition: hardware.condition,
+      conditionLabel: HARDWARE_CONDITION_LABELS[hardware.condition],
+      priceNote: hardware.priceNote,
+      links: hardware.links,
+      acquiredAt: hardware.acquiredAt,
+      ownershipType: owned ? "physical" : "none",
+      owned
     };
   }
 
@@ -128,10 +255,14 @@
     const entries =
       wish.kind === "franchise"
         ? annotateFranchiseItems(franchiseModel, context)
-        : wish.items.map((item) => annotateGameItem(item, context));
+        : wish.kind === "hardware"
+          ? [annotateHardwareEntry(wish, context)]
+          : wish.items.map((item) => annotateGameItem(item, context));
     const owned = entries.filter((entry) => entry.owned).length;
     return {
       ...wish,
+      reserved: Boolean(wish.reservation),
+      tier: wish.kind === "hardware" ? budgetTier(entries[0]?.priceRange) : null,
       title: wish.title || franchiseModel?.franchise?.name || entries[0]?.title || "Deseo sin nombre",
       franchiseName: franchiseModel?.franchise?.name || "",
       entries,
@@ -160,9 +291,27 @@
         wishes: wishes.length,
         pending: pending.length,
         fulfilled: wishes.length - pending.length,
-        missingPieces: pending.reduce((total, wish) => total + wish.missing.length, 0)
+        missingPieces: pending.reduce((total, wish) => total + wish.missing.length, 0),
+        reserved: pending.filter((wish) => wish.reserved).length
       }
     };
+  }
+
+  /**
+   * Las consolas y controles agrupados por tramo de presupuesto, del más
+   * accesible al regalo importante; dentro de cada tramo, el más barato arriba.
+   */
+  function groupHardwareByTier(wishes = []) {
+    const typical = (wish) => {
+      const range = wish.entries?.[0]?.priceRange;
+      return range ? (range.low ?? range.high ?? Infinity) : Infinity;
+    };
+    return BUDGET_TIERS.map((tier) => ({
+      ...tier,
+      wishes: wishes
+        .filter((wish) => wish.kind === "hardware" && wish.tier?.id === tier.id)
+        .sort((a, b) => typical(a) - typical(b) || a.title.localeCompare(b.title))
+    })).filter((group) => group.wishes.length);
   }
 
   /**
@@ -190,8 +339,9 @@
 
   /** Para el día que no sabés qué regalarte: una pieza que falta, al azar. */
   function pickSurprise(model, random = Math.random) {
+    // Lo reservado ya tiene quien lo regale: sortearlo arruinaría la sorpresa.
     const candidates = (model?.wishes || []).flatMap((wish) =>
-      wish.fulfilled ? [] : wish.missing.map((entry) => ({ wishId: wish.id, wishTitle: wish.title, entry }))
+      wish.fulfilled || wish.reserved ? [] : wish.missing.map((entry) => ({ wishId: wish.id, wishTitle: wish.title, entry }))
     );
     if (!candidates.length) return null;
     return candidates[Math.min(candidates.length - 1, Math.floor(random() * candidates.length))];
@@ -385,9 +535,28 @@
    * colección) no se guarda: sería un texto suelto que nada puede cumplir.
    */
   function buildWish(input = {}, { existing = null, existingIds = [], now = new Date() } = {}) {
-    const draft = normalizeWish({ ...input, createdAt: existing?.createdAt });
+    // Editar no borra lo que el editor no muestra: la reserva y la fecha en
+    // que se cumplió siguen siendo las que estaban.
+    const draft = normalizeWish({
+      ...input,
+      createdAt: existing?.createdAt,
+      reservation: input?.reservation !== undefined ? input.reservation : existing?.reservation,
+      hardware:
+        input?.kind === "hardware"
+          ? { acquiredAt: existing?.hardware?.acquiredAt || "", ...(input?.hardware || {}) }
+          : input?.hardware
+    });
     if (draft.kind === "games" && !draft.items.length) throw new Error("Elegí al menos un juego para el deseo.");
     if (draft.kind === "franchise" && !draft.franchiseId) throw new Error("Elegí la colección temática.");
+    if (draft.kind === "hardware") {
+      const raw = input?.hardware || {};
+      const badLinks = (Array.isArray(raw.links) ? raw.links : []).filter((link) => String(link?.url || "").trim() && !cleanUrl(link.url));
+      if (badLinks.length) throw new Error("Los links tienen que empezar con http:// o https://.");
+      if (String(raw.imageUrl || "").trim() && !draft.hardware.imageUrl) throw new Error("La imagen tiene que ser un link http(s).");
+      ["priceLow", "priceHigh"].forEach((field) => {
+        if (String(raw[field] ?? "").trim() !== "" && draft.hardware[field] == null) throw new Error("El precio tiene que ser un número en dólares.");
+      });
+    }
     if (!draft.title) throw new Error("Ponele un nombre al deseo.");
     const id = existing?.id || createWishId(draft.title, existingIds, now.getTime());
     const timestamp = now.toISOString();
@@ -420,17 +589,13 @@
     );
   }
 
-  async function load() {
-    // Igual que el tracker: sin esperar el estado del servidor, la página
-    // diría que no tenés nada, y eso parece un dato.
-    await Promise.resolve(window.DataStore?.ready);
-
-    const [consolesPayload, gamesPayload, franchisesPayload] = await Promise.all([
-      fetchJson(CONSOLES_URL),
-      fetchJson(GAMES_URL),
-      fetchJson(FRANCHISES_URL).catch(() => ({ franchises: {} }))
-    ]);
-
+  /**
+   * Arma el modelo completo a partir de los tres catálogos ya leídos y del
+   * estado del usuario que tiene la capa central. Es lo mismo que ve la
+   * página; `scripts/wishlist-gifts.mjs` lo llama con los archivos del repo
+   * para que un agente lea exactamente esta wishlist, no una copia.
+   */
+  function composeFromPayloads({ consolesPayload = {}, gamesPayload = {}, franchisesPayload = {} } = {}) {
     const consoles = repo().mergeWithAdditions(consolesPayload.consolas || []);
     const consolesById = Object.fromEntries(consoles.map((item) => [item.id, item]));
     const consoleIds = new Set([
@@ -460,6 +625,19 @@
     };
   }
 
+  async function load() {
+    // Igual que el tracker: sin esperar el estado del servidor, la página
+    // diría que no tenés nada, y eso parece un dato.
+    await Promise.resolve(window.DataStore?.ready);
+
+    const [consolesPayload, gamesPayload, franchisesPayload] = await Promise.all([
+      fetchJson(CONSOLES_URL),
+      fetchJson(GAMES_URL),
+      fetchJson(FRANCHISES_URL).catch(() => ({ franchises: {} }))
+    ]);
+    return composeFromPayloads({ consolesPayload, gamesPayload, franchisesPayload });
+  }
+
   // --- Escritura: siempre por la capa central --------------------------------
 
   function saveWish(input, { wishesById = {} } = {}) {
@@ -471,6 +649,36 @@
 
   function deleteWish(wishId) {
     return repo().removePersonalWish(wishId);
+  }
+
+  /**
+   * Reserva (o libera, con `reservation` null) un deseo: alguien avisó que lo
+   * regala. Toca sólo el deseo; nada de la colección cambia.
+   */
+  function setReservation(wishId, reservation, { wishesById = {}, now = new Date() } = {}) {
+    const existing = wishesById?.[wishId];
+    if (!existing) throw new Error(`No hay un deseo «${wishId}».`);
+    const next = reservation ? normalizeReservation({ at: now.toISOString(), ...reservation }) : null;
+    if (reservation && !next) throw new Error("La reserva necesita el nombre de quién lo regala.");
+    const wish = { ...existing, id: wishId, reservation: next, updatedAt: now.toISOString() };
+    repo().persistPersonalWish(wishId, wish);
+    return wish;
+  }
+
+  /** «Ya lo tengo» de una consola o control deseado: guarda la fecha y lo da por cumplido. */
+  function markHardwareAcquired(wishId, { wishesById = {}, now = new Date() } = {}) {
+    const existing = wishesById?.[wishId];
+    if (!existing || existing.kind !== "hardware") throw new Error("Ese deseo no es una consola ni un control.");
+    const timestamp = now.toISOString();
+    const wish = {
+      ...existing,
+      id: wishId,
+      hardware: { ...normalizeHardware(existing.hardware), acquiredAt: timestamp },
+      reservation: null,
+      updatedAt: timestamp
+    };
+    repo().persistPersonalWish(wishId, wish);
+    return wish;
   }
 
   /** «Ya lo tengo» marca el juego real, el mismo que ves en la consola. */
@@ -486,6 +694,11 @@
     normalizeWish,
     annotateWish,
     composeModel,
+    budgetTier,
+    groupHardwareByTier,
+    composeFromPayloads,
+    hardwareTypeOptions: () => HARDWARE_TYPES.map((id) => ({ id, label: HARDWARE_TYPE_LABELS[id] })),
+    hardwareConditionOptions: () => HARDWARE_CONDITIONS.map((id) => ({ id, label: HARDWARE_CONDITION_LABELS[id] })),
     searchGames,
     pickSurprise,
     radarSearchName,
@@ -501,6 +714,8 @@
     load,
     saveWish,
     deleteWish,
-    markGameOwned
+    markGameOwned,
+    setReservation,
+    markHardwareAcquired
   };
 })();

@@ -218,6 +218,27 @@ class WishlistTests(unittest.TestCase):
         emerald = next(game for game in coverage["missing"] if game["gameId"] == "pokemon-emerald")
         self.assertEqual(emerald["name"], "Pokémon Emerald")
 
+    def test_a_console_or_controller_wish_is_not_a_game_the_radar_chases(self) -> None:
+        state = {
+            "user": {
+                "detailEditsById": {
+                    "wishlist:personal": {
+                        "wishesById": {
+                            "n64-green": {
+                                "id": "n64-green",
+                                "kind": "hardware",
+                                "title": "Nintendo 64 Jungle Green",
+                                "hardware": {"type": "console", "consoleId": "n64"},
+                                "reservation": {"by": "Fio"},
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        self.assertEqual(wished_games(state), [])
+        self.assertEqual(wished_keys(state, {}), set())
+
     def test_an_old_recommendation_does_not_count_as_a_wish(self) -> None:
         wished = wished_keys(STATE, FRANCHISES)
         self.assertEqual(
