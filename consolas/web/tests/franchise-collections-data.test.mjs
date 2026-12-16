@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { access, readFile } from "node:fs/promises";
 import test from "node:test";
 
 /**
@@ -90,7 +90,17 @@ for (const [franchiseId, franchise] of Object.entries(catalog.franchises || {}))
   });
 }
 
-test("the catalog carries both God of War and Grand Theft Auto", () => {
+test("the catalog carries God of War, Grand Theft Auto and Crash Bandicoot", () => {
   assert.ok(catalog.franchises["god-of-war"]);
   assert.ok(catalog.franchises["grand-theft-auto"]);
+  assert.ok(catalog.franchises["crash-bandicoot"]);
+});
+
+test("every declared franchise cover exists in the repository", async () => {
+  for (const franchise of Object.values(catalog.franchises || {})) {
+    for (const release of franchise.releases || []) {
+      if (!release.coverUrl?.startsWith("./")) continue;
+      await access(new URL(`../${release.coverUrl.slice(2)}`, import.meta.url));
+    }
+  }
 });

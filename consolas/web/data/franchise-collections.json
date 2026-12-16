@@ -1707,6 +1707,1272 @@
         }
       ],
       "hardware": []
+    },
+    "crash-bandicoot": {
+      "id": "crash-bandicoot",
+      "name": "Crash Bandicoot",
+      "summary": "De las islas Wumpa de PlayStation a los remakes: la saga completa de Crash Bandicoot en consolas, con sus plataformas, karts, party games, versiones de portátil, compilaciones y remakes.",
+      "eras": [
+        {
+          "id": "playstation",
+          "label": "Era PlayStation (1996–2000)"
+        },
+        {
+          "id": "multiplatform",
+          "label": "Era multiplataforma (2001–2008)"
+        },
+        {
+          "id": "remakes",
+          "label": "Remakes y Toys for Bob (2017–2023)"
+        }
+      ],
+      "works": [
+        {
+          "id": "crash-bandicoot-1996",
+          "title": "Crash Bandicoot",
+          "era": "playstation",
+          "year": 1996,
+          "workStatus": "released",
+          "originalPlatformId": "ps1"
+        },
+        {
+          "id": "cortex-strikes-back-1997",
+          "title": "Crash Bandicoot 2: Cortex Strikes Back",
+          "era": "playstation",
+          "year": 1997,
+          "workStatus": "released",
+          "originalPlatformId": "ps1"
+        },
+        {
+          "id": "warped-1998",
+          "title": "Crash Bandicoot: Warped",
+          "era": "playstation",
+          "year": 1998,
+          "workStatus": "released",
+          "originalPlatformId": "ps1",
+          "notes": "En Europa se llamó Crash Bandicoot 3: Warped."
+        },
+        {
+          "id": "crash-team-racing-1999",
+          "title": "Crash Team Racing",
+          "era": "playstation",
+          "year": 1999,
+          "workStatus": "released",
+          "originalPlatformId": "ps1"
+        },
+        {
+          "id": "crash-bash-2000",
+          "title": "Crash Bash",
+          "era": "playstation",
+          "year": 2000,
+          "workStatus": "released",
+          "originalPlatformId": "ps1",
+          "notes": "Party game de Eurocom, el primer Crash que no hizo Naughty Dog.",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Crash_Bash",
+          "lastVerified": "2026-12-15"
+        },
+        {
+          "id": "wrath-of-cortex-2001",
+          "title": "Crash Bandicoot: The Wrath of Cortex",
+          "era": "multiplatform",
+          "year": 2001,
+          "workStatus": "released",
+          "originalPlatformId": "ps2",
+          "notes": "Primer Crash fuera de PlayStation: después salió en Xbox y GameCube.",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Crash_Bandicoot:_The_Wrath_of_Cortex",
+          "lastVerified": "2026-12-15"
+        },
+        {
+          "id": "huge-adventure-2002",
+          "title": "Crash Bandicoot: The Huge Adventure",
+          "era": "multiplatform",
+          "year": 2002,
+          "workStatus": "released",
+          "originalPlatformId": "gba-sp",
+          "notes": "En Europa se llamó Crash Bandicoot XS.",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Crash_Bandicoot:_The_Huge_Adventure",
+          "lastVerified": "2026-12-15"
+        },
+        {
+          "id": "n-tranced-2003",
+          "title": "Crash Bandicoot 2: N-Tranced",
+          "era": "multiplatform",
+          "year": 2003,
+          "workStatus": "released",
+          "originalPlatformId": "gba-sp",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Crash_Bandicoot_2:_N-Tranced",
+          "lastVerified": "2026-12-15"
+        },
+        {
+          "id": "nitro-kart-2003",
+          "title": "Crash Nitro Kart",
+          "era": "multiplatform",
+          "year": 2003,
+          "workStatus": "released",
+          "originalPlatformId": "ps2",
+          "notes": "La versión de Game Boy Advance es otro juego, hecho para la portátil, con el mismo nombre.",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Crash_Nitro_Kart",
+          "lastVerified": "2026-12-15"
+        },
+        {
+          "id": "crash-purple-2004",
+          "title": "Crash Bandicoot Purple: Ripto's Rampage",
+          "era": "multiplatform",
+          "year": 2004,
+          "workStatus": "released",
+          "originalPlatformId": "gba-sp",
+          "notes": "Versión gemela de Spyro Orange: los dos cartuchos se conectan para desbloquear minijuegos. En Europa se llamó Crash Bandicoot Fusion.",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Crash_Bandicoot_Purple:_Ripto%27s_Rampage_and_Spyro_Orange:_The_Cortex_Conspiracy",
+          "lastVerified": "2026-12-15"
+        },
+        {
+          "id": "spyro-orange-2004",
+          "title": "Spyro Orange: The Cortex Conspiracy",
+          "era": "multiplatform",
+          "year": 2004,
+          "workStatus": "released",
+          "originalPlatformId": "gba-sp",
+          "notes": "Versión gemela de Crash Purple, protagonizada por Spyro con Crash como invitado. En Europa se llamó Spyro Fusion.",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Crash_Bandicoot_Purple:_Ripto%27s_Rampage_and_Spyro_Orange:_The_Cortex_Conspiracy",
+          "lastVerified": "2026-12-15"
+        },
+        {
+          "id": "twinsanity-2004",
+          "title": "Crash Twinsanity",
+          "era": "multiplatform",
+          "year": 2004,
+          "workStatus": "released",
+          "originalPlatformId": "ps2",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Crash_Twinsanity",
+          "lastVerified": "2026-12-15"
+        },
+        {
+          "id": "tag-team-racing-2005",
+          "title": "Crash Tag Team Racing",
+          "era": "multiplatform",
+          "year": 2005,
+          "workStatus": "released",
+          "originalPlatformId": "ps2",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Crash_Tag_Team_Racing",
+          "lastVerified": "2026-12-15"
+        },
+        {
+          "id": "boom-bang-2006",
+          "title": "Crash Boom Bang!",
+          "era": "multiplatform",
+          "year": 2006,
+          "workStatus": "released",
+          "originalPlatformId": "ds-lite",
+          "notes": "En Japón salió antes, como Crash Bandicoot Festival.",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Crash_Boom_Bang!",
+          "lastVerified": "2026-12-15"
+        },
+        {
+          "id": "titans-2007",
+          "title": "Crash of the Titans",
+          "era": "multiplatform",
+          "year": 2007,
+          "workStatus": "released",
+          "originalPlatformId": "ps2",
+          "notes": "Salió el mismo día en PS2, Wii y Xbox 360; el tracker toma la de PS2 como principal para seguir la línea PlayStation de la saga. Las versiones de DS y Game Boy Advance son juegos distintos, de Amaze Entertainment.",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Crash_of_the_Titans",
+          "lastVerified": "2026-12-15"
+        },
+        {
+          "id": "mind-over-mutant-2008",
+          "title": "Crash: Mind over Mutant",
+          "era": "multiplatform",
+          "year": 2008,
+          "workStatus": "released",
+          "originalPlatformId": "ps2",
+          "notes": "Salió el mismo día en PS2, Wii y Xbox 360; el tracker toma la de PS2 como principal para seguir la línea PlayStation de la saga. La versión de DS es un juego distinto, de Tose.",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Crash:_Mind_over_Mutant",
+          "lastVerified": "2026-12-15"
+        },
+        {
+          "id": "n-sane-trilogy-2017",
+          "title": "Crash Bandicoot N. Sane Trilogy",
+          "era": "remakes",
+          "year": 2017,
+          "workStatus": "released",
+          "originalPlatformId": "ps4",
+          "notes": "Remake de los tres primeros juegos en un solo disco. Un año después salió en Switch, Xbox One y PC.",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Crash_Bandicoot_N._Sane_Trilogy",
+          "lastVerified": "2026-12-15"
+        },
+        {
+          "id": "ctr-nitro-fueled-2019",
+          "title": "Crash Team Racing Nitro-Fueled",
+          "era": "remakes",
+          "year": 2019,
+          "workStatus": "released",
+          "originalPlatformId": "ps4",
+          "notes": "Remake de Crash Team Racing con las pistas de Crash Nitro Kart. Salió el mismo día en PS4, Switch y Xbox One.",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Crash_Team_Racing_Nitro-Fueled",
+          "lastVerified": "2026-12-15"
+        },
+        {
+          "id": "crash-4-2020",
+          "title": "Crash Bandicoot 4: It's About Time",
+          "era": "remakes",
+          "year": 2020,
+          "workStatus": "released",
+          "originalPlatformId": "ps4",
+          "notes": "Salió en PS4 y Xbox One; en marzo de 2021 llegó a PS5, Switch y Xbox Series.",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Crash_Bandicoot_4:_It%27s_About_Time",
+          "lastVerified": "2026-12-15"
+        },
+        {
+          "id": "team-rumble-2023",
+          "title": "Crash Team Rumble",
+          "era": "remakes",
+          "year": 2023,
+          "workStatus": "released",
+          "originalPlatformId": "ps5",
+          "notes": "Juego online por equipos de Toys for Bob. Salió el mismo día en PS4 y PS5; el tracker toma PS5 como principal."
+        }
+      ],
+      "historical": [
+        {
+          "id": "titans-monster-edition-ps2-pal",
+          "title": "Crash of the Titans: Monster Edition",
+          "type": "historical",
+          "platformLabel": "PS2 (sólo Europa)",
+          "year": 2007,
+          "note": "Edición especial que sólo salió en Europa (PAL). El tracker sigue las ediciones norteamericanas."
+        },
+        {
+          "id": "nitro-kart-n-gage",
+          "title": "Crash Nitro Kart",
+          "type": "historical",
+          "platformLabel": "Nokia N-Gage",
+          "year": 2004,
+          "note": "Port de la versión de Game Boy Advance para un sistema que no está en la colección."
+        },
+        {
+          "id": "nitro-kart-3d",
+          "title": "Crash Bandicoot Nitro Kart 3D",
+          "type": "historical",
+          "platformLabel": "Celulares",
+          "year": 2008,
+          "note": "Sólo para celulares, sin edición física."
+        },
+        {
+          "id": "mutant-island",
+          "title": "Crash Bandicoot: Mutant Island",
+          "type": "historical",
+          "platformLabel": "Celulares",
+          "year": 2009,
+          "note": "Sólo para celulares, sin edición física."
+        },
+        {
+          "id": "nitro-kart-2",
+          "title": "Crash Bandicoot Nitro Kart 2",
+          "type": "historical",
+          "platformLabel": "Celulares",
+          "year": 2010,
+          "note": "Sólo para celulares, sin edición física."
+        },
+        {
+          "id": "on-the-run",
+          "title": "Crash Bandicoot: On the Run!",
+          "type": "historical",
+          "platformLabel": "Android / iOS",
+          "year": 2021,
+          "note": "Juego para celulares de King, sin edición física."
+        }
+      ],
+      "releases": [
+        {
+          "id": "crash-bandicoot-1996-ps1-na",
+          "title": "Crash Bandicoot",
+          "workIds": [
+            "crash-bandicoot-1996"
+          ],
+          "platformId": "ps1",
+          "releaseType": "original",
+          "deliveryByComponent": [
+            "disc"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "discCount": 1,
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 1996,
+          "isPrimaryPhysicalTarget": true,
+          "catalogRef": {
+            "consoleId": "ps1",
+            "gameId": "crash-bandicoot"
+          }
+        },
+        {
+          "id": "cortex-strikes-back-1997-ps1-na",
+          "title": "Crash Bandicoot 2: Cortex Strikes Back",
+          "workIds": [
+            "cortex-strikes-back-1997"
+          ],
+          "platformId": "ps1",
+          "releaseType": "original",
+          "deliveryByComponent": [
+            "disc"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "discCount": 1,
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 1997,
+          "isPrimaryPhysicalTarget": true,
+          "catalogRef": {
+            "consoleId": "ps1",
+            "gameId": "crash-bandicoot-2-cortex-strikes-back"
+          }
+        },
+        {
+          "id": "warped-1998-ps1-na",
+          "title": "Crash Bandicoot: Warped",
+          "workIds": [
+            "warped-1998"
+          ],
+          "platformId": "ps1",
+          "releaseType": "original",
+          "deliveryByComponent": [
+            "disc"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "discCount": 1,
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 1998,
+          "isPrimaryPhysicalTarget": true,
+          "catalogRef": {
+            "consoleId": "ps1",
+            "gameId": "crash-bandicoot-3-warped"
+          }
+        },
+        {
+          "id": "crash-team-racing-1999-ps1-na",
+          "title": "CTR: Crash Team Racing",
+          "workIds": [
+            "crash-team-racing-1999"
+          ],
+          "platformId": "ps1",
+          "releaseType": "original",
+          "deliveryByComponent": [
+            "disc"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "discCount": 1,
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 1999,
+          "isPrimaryPhysicalTarget": true,
+          "catalogRef": {
+            "consoleId": "ps1",
+            "gameId": "crash-team-racing"
+          }
+        },
+        {
+          "id": "crash-bash-2000-ps1-na",
+          "title": "Crash Bash",
+          "workIds": [
+            "crash-bash-2000"
+          ],
+          "platformId": "ps1",
+          "releaseType": "original",
+          "deliveryByComponent": [
+            "disc"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "discCount": 1,
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2000,
+          "isPrimaryPhysicalTarget": true,
+          "coverUrl": "./assets/franchise-covers/crash-bandicoot/crash-bash-2000-ps1-na.jpg",
+          "coverSource": "libretro-thumbnails",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Crash_Bash",
+          "lastVerified": "2026-12-15"
+        },
+        {
+          "id": "wrath-of-cortex-2001-ps2-na",
+          "title": "Crash Bandicoot: The Wrath of Cortex",
+          "workIds": [
+            "wrath-of-cortex-2001"
+          ],
+          "platformId": "ps2",
+          "releaseType": "original",
+          "deliveryByComponent": [
+            "disc"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "discCount": 1,
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2001,
+          "isPrimaryPhysicalTarget": true,
+          "coverUrl": "./assets/franchise-covers/crash-bandicoot/wrath-of-cortex-2001-ps2-na.jpg",
+          "coverSource": "libretro-thumbnails",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Crash_Bandicoot:_The_Wrath_of_Cortex",
+          "lastVerified": "2026-12-15"
+        },
+        {
+          "id": "wrath-of-cortex-2002-gamecube-na",
+          "title": "Crash Bandicoot: The Wrath of Cortex",
+          "workIds": [
+            "wrath-of-cortex-2001"
+          ],
+          "platformId": "gamecube",
+          "releaseType": "port",
+          "deliveryByComponent": [
+            "disc"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "discCount": 1,
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2002,
+          "isPrimaryPhysicalTarget": false,
+          "coverUrl": "./assets/franchise-covers/crash-bandicoot/wrath-of-cortex-2002-gamecube-na.jpg",
+          "coverSource": "libretro-thumbnails",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Crash_Bandicoot:_The_Wrath_of_Cortex",
+          "lastVerified": "2026-12-15"
+        },
+        {
+          "id": "huge-adventure-2002-gba-na",
+          "title": "Crash Bandicoot: The Huge Adventure",
+          "workIds": [
+            "huge-adventure-2002"
+          ],
+          "platformId": "gba-sp",
+          "releaseType": "original",
+          "deliveryByComponent": [
+            "cartridge"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2002,
+          "isPrimaryPhysicalTarget": true,
+          "coverUrl": "./assets/franchise-covers/crash-bandicoot/huge-adventure-2002-gba-na.jpg",
+          "coverSource": "libretro-thumbnails",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Crash_Bandicoot:_The_Huge_Adventure",
+          "lastVerified": "2026-12-15"
+        },
+        {
+          "id": "n-tranced-2003-gba-na",
+          "title": "Crash Bandicoot 2: N-Tranced",
+          "workIds": [
+            "n-tranced-2003"
+          ],
+          "platformId": "gba-sp",
+          "releaseType": "original",
+          "deliveryByComponent": [
+            "cartridge"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2003,
+          "isPrimaryPhysicalTarget": true,
+          "coverUrl": "./assets/franchise-covers/crash-bandicoot/n-tranced-2003-gba-na.jpg",
+          "coverSource": "libretro-thumbnails",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Crash_Bandicoot_2:_N-Tranced",
+          "lastVerified": "2026-12-15"
+        },
+        {
+          "id": "nitro-kart-2003-ps2-na",
+          "title": "Crash Nitro Kart",
+          "workIds": [
+            "nitro-kart-2003"
+          ],
+          "platformId": "ps2",
+          "releaseType": "original",
+          "deliveryByComponent": [
+            "disc"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "discCount": 1,
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2003,
+          "isPrimaryPhysicalTarget": true,
+          "coverUrl": "./assets/franchise-covers/crash-bandicoot/nitro-kart-2003-ps2-na.jpg",
+          "coverSource": "libretro-thumbnails",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Crash_Nitro_Kart",
+          "lastVerified": "2026-12-15"
+        },
+        {
+          "id": "nitro-kart-2003-gamecube-na",
+          "title": "Crash Nitro Kart",
+          "workIds": [
+            "nitro-kart-2003"
+          ],
+          "platformId": "gamecube",
+          "releaseType": "original",
+          "deliveryByComponent": [
+            "disc"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "discCount": 1,
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2003,
+          "isPrimaryPhysicalTarget": false,
+          "coverUrl": "./assets/franchise-covers/crash-bandicoot/nitro-kart-2003-gamecube-na.jpg",
+          "coverSource": "libretro-thumbnails",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Crash_Nitro_Kart",
+          "lastVerified": "2026-12-15"
+        },
+        {
+          "id": "nitro-kart-2003-gba-na",
+          "title": "Crash Nitro Kart",
+          "workIds": [
+            "nitro-kart-2003"
+          ],
+          "platformId": "gba-sp",
+          "releaseType": "port",
+          "deliveryByComponent": [
+            "cartridge"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2003,
+          "isPrimaryPhysicalTarget": false,
+          "coverUrl": "./assets/franchise-covers/crash-bandicoot/nitro-kart-2003-gba-na.jpg",
+          "coverSource": "libretro-thumbnails",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Crash_Nitro_Kart_(Game_Boy_Advance_video_game)",
+          "lastVerified": "2026-12-15",
+          "notes": "Juego propio para Game Boy Advance, de Vicarious Visions: comparte nombre y pistas, no es el mismo juego que el de consola."
+        },
+        {
+          "id": "crash-purple-2004-gba-na",
+          "title": "Crash Bandicoot Purple: Ripto's Rampage",
+          "workIds": [
+            "crash-purple-2004"
+          ],
+          "platformId": "gba-sp",
+          "releaseType": "original",
+          "deliveryByComponent": [
+            "cartridge"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2004,
+          "isPrimaryPhysicalTarget": true,
+          "coverUrl": "./assets/franchise-covers/crash-bandicoot/crash-purple-2004-gba-na.jpg",
+          "coverSource": "libretro-thumbnails",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Crash_Bandicoot_Purple:_Ripto%27s_Rampage_and_Spyro_Orange:_The_Cortex_Conspiracy",
+          "lastVerified": "2026-12-15"
+        },
+        {
+          "id": "spyro-orange-2004-gba-na",
+          "title": "Spyro Orange: The Cortex Conspiracy",
+          "workIds": [
+            "spyro-orange-2004"
+          ],
+          "platformId": "gba-sp",
+          "releaseType": "original",
+          "deliveryByComponent": [
+            "cartridge"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2004,
+          "isPrimaryPhysicalTarget": true,
+          "coverUrl": "./assets/franchise-covers/crash-bandicoot/spyro-orange-2004-gba-na.jpg",
+          "coverSource": "libretro-thumbnails",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Crash_Bandicoot_Purple:_Ripto%27s_Rampage_and_Spyro_Orange:_The_Cortex_Conspiracy",
+          "lastVerified": "2026-12-15"
+        },
+        {
+          "id": "twinsanity-2004-ps2-na",
+          "title": "Crash Twinsanity",
+          "workIds": [
+            "twinsanity-2004"
+          ],
+          "platformId": "ps2",
+          "releaseType": "original",
+          "deliveryByComponent": [
+            "disc"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "discCount": 1,
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2004,
+          "isPrimaryPhysicalTarget": true,
+          "coverUrl": "./assets/franchise-covers/crash-bandicoot/twinsanity-2004-ps2-na.jpg",
+          "coverSource": "libretro-thumbnails",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Crash_Twinsanity",
+          "lastVerified": "2026-12-15"
+        },
+        {
+          "id": "tag-team-racing-2005-ps2-na",
+          "title": "Crash Tag Team Racing",
+          "workIds": [
+            "tag-team-racing-2005"
+          ],
+          "platformId": "ps2",
+          "releaseType": "original",
+          "deliveryByComponent": [
+            "disc"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "discCount": 1,
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2005,
+          "isPrimaryPhysicalTarget": true,
+          "coverUrl": "./assets/franchise-covers/crash-bandicoot/tag-team-racing-2005-ps2-na.jpg",
+          "coverSource": "libretro-thumbnails",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Crash_Tag_Team_Racing",
+          "lastVerified": "2026-12-15"
+        },
+        {
+          "id": "tag-team-racing-2005-gamecube-na",
+          "title": "Crash Tag Team Racing",
+          "workIds": [
+            "tag-team-racing-2005"
+          ],
+          "platformId": "gamecube",
+          "releaseType": "original",
+          "deliveryByComponent": [
+            "disc"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "discCount": 1,
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2005,
+          "isPrimaryPhysicalTarget": false,
+          "coverUrl": "./assets/franchise-covers/crash-bandicoot/tag-team-racing-2005-gamecube-na.jpg",
+          "coverSource": "libretro-thumbnails",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Crash_Tag_Team_Racing",
+          "lastVerified": "2026-12-15"
+        },
+        {
+          "id": "tag-team-racing-2005-psp-na",
+          "title": "Crash Tag Team Racing",
+          "workIds": [
+            "tag-team-racing-2005"
+          ],
+          "platformId": "psp",
+          "releaseType": "port",
+          "deliveryByComponent": [
+            "umd"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "discCount": 1,
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2005,
+          "isPrimaryPhysicalTarget": false,
+          "coverUrl": "./assets/franchise-covers/crash-bandicoot/tag-team-racing-2005-psp-na.jpg",
+          "coverSource": "launchbox-gamesdb",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Crash_Tag_Team_Racing",
+          "lastVerified": "2026-12-15"
+        },
+        {
+          "id": "crash-superpack-2005-gba-na",
+          "title": "Crash Superpack: N-Tranced + Nitro Kart",
+          "workIds": [
+            "n-tranced-2003",
+            "nitro-kart-2003"
+          ],
+          "platformId": "gba-sp",
+          "releaseType": "collection",
+          "deliveryByComponent": [
+            "cartridge"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2005,
+          "isPrimaryPhysicalTarget": false,
+          "coverUrl": "./assets/franchise-covers/crash-bandicoot/crash-superpack-2005-gba-na.jpg",
+          "coverSource": "libretro-thumbnails",
+          "verificationPending": true,
+          "notes": "Un cartucho con Crash Bandicoot 2: N-Tranced y Crash Nitro Kart. El cartucho norteamericano existe (hay volcado No-Intro de EE. UU.); la fecha sale sólo de bases de datos de juegos."
+        },
+        {
+          "id": "crash-spyro-superpack-2005-gba-na",
+          "title": "Crash & Spyro Superpack: The Huge Adventure + Season of Ice",
+          "workIds": [
+            "huge-adventure-2002"
+          ],
+          "platformId": "gba-sp",
+          "releaseType": "collection",
+          "deliveryByComponent": [
+            "cartridge"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2005,
+          "isPrimaryPhysicalTarget": false,
+          "coverUrl": "./assets/franchise-covers/crash-bandicoot/crash-spyro-superpack-2005-gba-na.jpg",
+          "coverSource": "launchbox-gamesdb",
+          "sourceUrl": "https://gamesdb.launchbox-app.com/games/details/18386-crash-spyro-superpack-crash-bandicoot-the-huge-adventurespyro-season-of-ice",
+          "lastVerified": "2026-12-15",
+          "verificationPending": true,
+          "notes": "Un cartucho con Crash Bandicoot: The Huge Adventure y Spyro: Season of Ice. Existencia confirmada por el volcado No-Intro de EE. UU.; la fecha (octubre de 2005) sale sólo de bases de datos de juegos."
+        },
+        {
+          "id": "crash-spyro-superpack-purple-orange-2005-gba-na",
+          "title": "Crash & Spyro Superpack: Spyro Orange + Crash Purple",
+          "workIds": [
+            "crash-purple-2004",
+            "spyro-orange-2004"
+          ],
+          "platformId": "gba-sp",
+          "releaseType": "collection",
+          "deliveryByComponent": [
+            "cartridge"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2005,
+          "isPrimaryPhysicalTarget": false,
+          "coverUrl": "./assets/franchise-covers/crash-bandicoot/crash-spyro-superpack-purple-orange-2005-gba-na.jpg",
+          "coverSource": "libretro-thumbnails",
+          "sourceUrl": "https://gamesdb.launchbox-app.com/games/details/116542-crash-spyro-superpack-spyro-orange-the-cortex-conspiracy-crash-bandicoot-purple-riptos-rampage",
+          "lastVerified": "2026-12-15",
+          "verificationPending": true,
+          "notes": "Las dos versiones gemelas en un solo cartucho. Existencia confirmada por el volcado No-Intro de EE. UU.; la fecha (octubre de 2005) sale sólo de bases de datos de juegos."
+        },
+        {
+          "id": "boom-bang-2006-ds-na",
+          "title": "Crash Boom Bang!",
+          "workIds": [
+            "boom-bang-2006"
+          ],
+          "platformId": "ds-lite",
+          "releaseType": "original",
+          "deliveryByComponent": [
+            "cartridge"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2006,
+          "isPrimaryPhysicalTarget": true,
+          "coverUrl": "./assets/franchise-covers/crash-bandicoot/boom-bang-2006-ds-na.jpg",
+          "coverSource": "libretro-thumbnails",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Crash_Boom_Bang!",
+          "lastVerified": "2026-12-15"
+        },
+        {
+          "id": "crash-action-pack-2007-ps2-na",
+          "title": "Crash Bandicoot Action Pack",
+          "workIds": [
+            "nitro-kart-2003",
+            "twinsanity-2004",
+            "tag-team-racing-2005"
+          ],
+          "platformId": "ps2",
+          "releaseType": "collection",
+          "deliveryByComponent": [
+            "disc"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "discCount": 3,
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2007,
+          "isPrimaryPhysicalTarget": false,
+          "coverUrl": "./assets/franchise-covers/crash-bandicoot/crash-action-pack-2007-ps2-na.jpg",
+          "coverSource": "launchbox-gamesdb",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Crash_Nitro_Kart",
+          "lastVerified": "2026-12-15",
+          "notes": "Caja con tres discos: Crash Nitro Kart, Crash Twinsanity y Crash Tag Team Racing. Salió en EE. UU. el 12 de junio de 2007."
+        },
+        {
+          "id": "titans-2007-ps2-na",
+          "title": "Crash of the Titans",
+          "workIds": [
+            "titans-2007"
+          ],
+          "platformId": "ps2",
+          "releaseType": "original",
+          "deliveryByComponent": [
+            "disc"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "discCount": 1,
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2007,
+          "isPrimaryPhysicalTarget": true,
+          "coverUrl": "./assets/franchise-covers/crash-bandicoot/titans-2007-ps2-na.jpg",
+          "coverSource": "libretro-thumbnails",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Crash_of_the_Titans",
+          "lastVerified": "2026-12-15"
+        },
+        {
+          "id": "titans-2007-wii-na",
+          "title": "Crash of the Titans",
+          "workIds": [
+            "titans-2007"
+          ],
+          "platformId": "wii",
+          "releaseType": "original",
+          "deliveryByComponent": [
+            "disc"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "discCount": 1,
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2007,
+          "isPrimaryPhysicalTarget": false,
+          "coverUrl": "./assets/franchise-covers/crash-bandicoot/titans-2007-wii-na.jpg",
+          "coverSource": "libretro-thumbnails",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Crash_of_the_Titans",
+          "lastVerified": "2026-12-15"
+        },
+        {
+          "id": "titans-2007-x360-na",
+          "title": "Crash of the Titans",
+          "workIds": [
+            "titans-2007"
+          ],
+          "platformId": "xbox-360-e",
+          "releaseType": "original",
+          "deliveryByComponent": [
+            "disc"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "discCount": 1,
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2007,
+          "isPrimaryPhysicalTarget": false,
+          "coverUrl": "./assets/franchise-covers/crash-bandicoot/titans-2007-x360-na.jpg",
+          "coverSource": "launchbox-gamesdb",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Crash_of_the_Titans",
+          "lastVerified": "2026-12-15"
+        },
+        {
+          "id": "titans-2007-psp-na",
+          "title": "Crash of the Titans",
+          "workIds": [
+            "titans-2007"
+          ],
+          "platformId": "psp",
+          "releaseType": "port",
+          "deliveryByComponent": [
+            "umd"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "discCount": 1,
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2007,
+          "isPrimaryPhysicalTarget": false,
+          "coverUrl": "./assets/franchise-covers/crash-bandicoot/titans-2007-psp-na.jpg",
+          "coverSource": "libretro-thumbnails",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Crash_of_the_Titans",
+          "lastVerified": "2026-12-15"
+        },
+        {
+          "id": "titans-2007-ds-na",
+          "title": "Crash of the Titans",
+          "workIds": [
+            "titans-2007"
+          ],
+          "platformId": "ds-lite",
+          "releaseType": "port",
+          "deliveryByComponent": [
+            "cartridge"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2007,
+          "isPrimaryPhysicalTarget": false,
+          "coverUrl": "./assets/franchise-covers/crash-bandicoot/titans-2007-ds-na.jpg",
+          "coverSource": "libretro-thumbnails",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Crash_of_the_Titans",
+          "lastVerified": "2026-12-15",
+          "notes": "Juego distinto para DS, de Amaze Entertainment, con el mismo nombre."
+        },
+        {
+          "id": "titans-2007-gba-na",
+          "title": "Crash of the Titans",
+          "workIds": [
+            "titans-2007"
+          ],
+          "platformId": "gba-sp",
+          "releaseType": "port",
+          "deliveryByComponent": [
+            "cartridge"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2007,
+          "isPrimaryPhysicalTarget": false,
+          "coverUrl": "./assets/franchise-covers/crash-bandicoot/titans-2007-gba-na.jpg",
+          "coverSource": "launchbox-gamesdb",
+          "verificationPending": true,
+          "notes": "Juego distinto para Game Boy Advance, de Amaze Entertainment. Las fuentes no coinciden en la fecha norteamericana (2 o 4 de octubre de 2007)."
+        },
+        {
+          "id": "mind-over-mutant-2008-ps2-na",
+          "title": "Crash: Mind over Mutant",
+          "workIds": [
+            "mind-over-mutant-2008"
+          ],
+          "platformId": "ps2",
+          "releaseType": "original",
+          "deliveryByComponent": [
+            "disc"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "discCount": 1,
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2008,
+          "isPrimaryPhysicalTarget": true,
+          "coverUrl": "./assets/franchise-covers/crash-bandicoot/mind-over-mutant-2008-ps2-na.jpg",
+          "coverSource": "libretro-thumbnails",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Crash:_Mind_over_Mutant",
+          "lastVerified": "2026-12-15"
+        },
+        {
+          "id": "mind-over-mutant-2008-wii-na",
+          "title": "Crash: Mind over Mutant",
+          "workIds": [
+            "mind-over-mutant-2008"
+          ],
+          "platformId": "wii",
+          "releaseType": "original",
+          "deliveryByComponent": [
+            "disc"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "discCount": 1,
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2008,
+          "isPrimaryPhysicalTarget": false,
+          "coverUrl": "./assets/franchise-covers/crash-bandicoot/mind-over-mutant-2008-wii-na.jpg",
+          "coverSource": "libretro-thumbnails",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Crash:_Mind_over_Mutant",
+          "lastVerified": "2026-12-15"
+        },
+        {
+          "id": "mind-over-mutant-2008-x360-na",
+          "title": "Crash: Mind over Mutant",
+          "workIds": [
+            "mind-over-mutant-2008"
+          ],
+          "platformId": "xbox-360-e",
+          "releaseType": "original",
+          "deliveryByComponent": [
+            "disc"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "discCount": 1,
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2008,
+          "isPrimaryPhysicalTarget": false,
+          "coverUrl": "./assets/franchise-covers/crash-bandicoot/mind-over-mutant-2008-x360-na.jpg",
+          "coverSource": "launchbox-gamesdb",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Crash:_Mind_over_Mutant",
+          "lastVerified": "2026-12-15"
+        },
+        {
+          "id": "mind-over-mutant-2008-psp-na",
+          "title": "Crash: Mind over Mutant",
+          "workIds": [
+            "mind-over-mutant-2008"
+          ],
+          "platformId": "psp",
+          "releaseType": "port",
+          "deliveryByComponent": [
+            "umd"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "discCount": 1,
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2008,
+          "isPrimaryPhysicalTarget": false,
+          "coverUrl": "./assets/franchise-covers/crash-bandicoot/mind-over-mutant-2008-psp-na.jpg",
+          "coverSource": "libretro-thumbnails",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Crash:_Mind_over_Mutant",
+          "lastVerified": "2026-12-15"
+        },
+        {
+          "id": "mind-over-mutant-2008-ds-na",
+          "title": "Crash: Mind over Mutant",
+          "workIds": [
+            "mind-over-mutant-2008"
+          ],
+          "platformId": "ds-lite",
+          "releaseType": "port",
+          "deliveryByComponent": [
+            "cartridge"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2008,
+          "isPrimaryPhysicalTarget": false,
+          "coverUrl": "./assets/franchise-covers/crash-bandicoot/mind-over-mutant-2008-ds-na.jpg",
+          "coverSource": "libretro-thumbnails",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Crash:_Mind_over_Mutant",
+          "lastVerified": "2026-12-15",
+          "notes": "Juego distinto para DS, de Tose, con el mismo nombre."
+        },
+        {
+          "id": "n-sane-trilogy-2017-ps4-na",
+          "title": "Crash Bandicoot N. Sane Trilogy",
+          "workIds": [
+            "n-sane-trilogy-2017"
+          ],
+          "platformId": "ps4",
+          "releaseType": "original",
+          "deliveryByComponent": [
+            "disc"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "discCount": 1,
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2017,
+          "isPrimaryPhysicalTarget": true,
+          "catalogRef": {
+            "consoleId": "ps4",
+            "gameId": "crash-bandicoot-n-sane-trilogy"
+          },
+          "sourceUrl": "https://en.wikipedia.org/wiki/Crash_Bandicoot_N._Sane_Trilogy",
+          "lastVerified": "2026-12-15"
+        },
+        {
+          "id": "n-sane-trilogy-2018-switch-na",
+          "title": "Crash Bandicoot N. Sane Trilogy",
+          "workIds": [
+            "n-sane-trilogy-2017"
+          ],
+          "platformId": "switch",
+          "releaseType": "port",
+          "deliveryByComponent": [
+            "cartridge"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2018,
+          "isPrimaryPhysicalTarget": false,
+          "coverUrl": "./assets/franchise-covers/crash-bandicoot/n-sane-trilogy-2018-switch-na.jpg",
+          "coverSource": "launchbox-gamesdb",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Crash_Bandicoot_N._Sane_Trilogy",
+          "lastVerified": "2026-12-15",
+          "notes": "Trae los dos niveles extra (Stormy Ascent y Future Tense) incluidos."
+        },
+        {
+          "id": "ctr-nitro-fueled-2019-ps4-na",
+          "title": "Crash Team Racing Nitro-Fueled",
+          "workIds": [
+            "ctr-nitro-fueled-2019"
+          ],
+          "platformId": "ps4",
+          "releaseType": "original",
+          "deliveryByComponent": [
+            "disc"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "discCount": 1,
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2019,
+          "isPrimaryPhysicalTarget": true,
+          "coverUrl": "./assets/franchise-covers/crash-bandicoot/ctr-nitro-fueled-2019-ps4-na.jpg",
+          "coverSource": "launchbox-gamesdb",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Crash_Team_Racing_Nitro-Fueled",
+          "lastVerified": "2026-12-15"
+        },
+        {
+          "id": "ctr-nitro-fueled-2019-switch-na",
+          "title": "Crash Team Racing Nitro-Fueled",
+          "workIds": [
+            "ctr-nitro-fueled-2019"
+          ],
+          "platformId": "switch",
+          "releaseType": "original",
+          "deliveryByComponent": [
+            "cartridge"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2019,
+          "isPrimaryPhysicalTarget": false,
+          "coverUrl": "./assets/franchise-covers/crash-bandicoot/ctr-nitro-fueled-2019-switch-na.jpg",
+          "coverSource": "launchbox-gamesdb",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Crash_Team_Racing_Nitro-Fueled",
+          "lastVerified": "2026-12-15"
+        },
+        {
+          "id": "crash-4-2020-ps4-na",
+          "title": "Crash Bandicoot 4: It's About Time",
+          "workIds": [
+            "crash-4-2020"
+          ],
+          "platformId": "ps4",
+          "releaseType": "original",
+          "deliveryByComponent": [
+            "disc"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "discCount": 1,
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2020,
+          "isPrimaryPhysicalTarget": true,
+          "catalogRef": {
+            "consoleId": "ps4",
+            "gameId": "crash-bandicoot-4-it-s-about-time"
+          },
+          "sourceUrl": "https://en.wikipedia.org/wiki/Crash_Bandicoot_4:_It%27s_About_Time",
+          "lastVerified": "2026-12-15"
+        },
+        {
+          "id": "crash-4-2021-ps5-na",
+          "title": "Crash Bandicoot 4: It's About Time",
+          "workIds": [
+            "crash-4-2020"
+          ],
+          "platformId": "ps5",
+          "releaseType": "port",
+          "deliveryByComponent": [
+            "disc"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "discCount": 1,
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2021,
+          "isPrimaryPhysicalTarget": false,
+          "coverUrl": "./assets/franchise-covers/crash-bandicoot/crash-4-2021-ps5-na.jpg",
+          "coverSource": "launchbox-gamesdb",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Crash_Bandicoot_4:_It%27s_About_Time",
+          "lastVerified": "2026-12-15"
+        },
+        {
+          "id": "crash-4-2021-switch-na",
+          "title": "Crash Bandicoot 4: It's About Time",
+          "workIds": [
+            "crash-4-2020"
+          ],
+          "platformId": "switch",
+          "releaseType": "port",
+          "deliveryByComponent": [
+            "cartridge"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2021,
+          "isPrimaryPhysicalTarget": false,
+          "coverUrl": "./assets/franchise-covers/crash-bandicoot/crash-4-2021-switch-na.jpg",
+          "coverSource": "launchbox-gamesdb",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Crash_Bandicoot_4:_It%27s_About_Time",
+          "lastVerified": "2026-12-15"
+        },
+        {
+          "id": "team-rumble-2023-ps5-na",
+          "title": "Crash Team Rumble — Deluxe Edition",
+          "workIds": [
+            "team-rumble-2023"
+          ],
+          "platformId": "ps5",
+          "releaseType": "original",
+          "deliveryByComponent": [
+            "disc"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "discCount": 1,
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2023,
+          "isPrimaryPhysicalTarget": true,
+          "verificationPending": true,
+          "notes": "En caja salió la Deluxe Edition (disco con el juego y extras digitales). Sólo lo confirman listados de tiendas, no una fuente primaria; sin portada verificada."
+        },
+        {
+          "id": "team-rumble-2023-ps4-na",
+          "title": "Crash Team Rumble — Deluxe Edition",
+          "workIds": [
+            "team-rumble-2023"
+          ],
+          "platformId": "ps4",
+          "releaseType": "original",
+          "deliveryByComponent": [
+            "disc"
+          ],
+          "releaseStatus": "released",
+          "physicalStatus": "available",
+          "discCount": 1,
+          "codeStatus": "not-applicable",
+          "region": "NTSC-U/C",
+          "year": 2023,
+          "isPrimaryPhysicalTarget": false,
+          "verificationPending": true,
+          "notes": "Hay listados de la Deluxe Edition física de PS4 con su propio código de barras, pero no una fuente primaria; sin portada verificada."
+        }
+      ],
+      "editions": [],
+      "hardware": []
     }
   }
 }
