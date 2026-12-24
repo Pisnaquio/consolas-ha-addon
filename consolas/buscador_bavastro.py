@@ -307,7 +307,9 @@ def main() -> int:
     print(f"Coincidencias: {len(found)}")
     print(f"Tiempo: {elapsed:.1f}s")
 
-    if not args.no_csv and found:
+    # Zero active auctions is a valid result: run_watch.py needs the header row to
+    # tell it apart from a discovery that never produced its list.
+    if not args.no_csv and (found or args.active_only):
         with open(args.csv, "w", newline="", encoding="utf-8") as f:
             writer = csv.DictWriter(
                 f,

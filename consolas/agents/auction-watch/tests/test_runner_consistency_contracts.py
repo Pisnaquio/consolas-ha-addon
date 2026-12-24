@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import argparse
 import sys
@@ -15,6 +17,7 @@ for import_root in (REPO_ROOT, AGENT_DIR):
     if str(import_root) not in sys.path:
         sys.path.insert(0, str(import_root))
 
+import buscador_bavastro  # noqa: E402
 import scripts.run_watch as run_watch  # noqa: E402
 
 
@@ -455,6 +458,63 @@ class RunnerConsistencyContractTests(unittest.TestCase):
                 refresh_succeeded=False,
             )
             self.assertEqual(closed, [])
+
+    def run_bavastro_discovery(
+        self, root: Path, ids: list[int], details: dict[int, dict]
+    ) -> run_watch.StepResult:
+        """Run the real discovery script offline and classify what it left behind."""
+
+        csv_path = root / "bavastro_auctions.csv"
+        stdout = io.StringIO()
+        with (
+            patch.object(buscador_bavastro, "fetch_current_published_ids", return_value=ids),
+            patch.object(
+                buscador_bavastro,
+                "fetch_auction",
+                side_effect=lambda auction_id, timeout: details[auction_id],
+            ),
+            patch.object(
+                sys,
+                "argv",
+                ["buscador_bavastro.py", "--active-only", "--csv", str(csv_path)],
+            ),
+            contextlib.redirect_stdout(stdout),
+        ):
+            self.assertEqual(buscador_bavastro.main(), 0)
+        step = self.make_step(root, "bavastro-discovery", stdout.getvalue())
+        return run_watch.classify_bavastro_discovery(step, root, discovery_path=csv_path)
+
+    def test_bavastro_without_active_auctions_is_a_complete_scan(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            step = self.run_bavastro_discovery(root, [], {})
+
+            self.assertEqual(step.status, "success")
+            self.assertTrue(step.inventory_authoritative)
+            self.assertEqual(run_watch.read_csv_rows(root / "bavastro_auctions.csv"), [])
+
+    def test_bavastro_with_every_detail_failing_is_not_an_empty_inventory(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            step = self.run_bavastro_discovery(
+                Path(temp_dir), [101], {101: {"id": 101, "error": "HTTP 500"}}
+            )
+
+            self.assertEqual(step.status, "partial")
+            self.assertFalse(step.inventory_authoritative)
+
+    def test_bavastro_discovery_without_its_list_still_fails(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            step = self.make_step(
+                root,
+                "bavastro-discovery",
+                "Subastas activas detectadas: 0\nErrores red/HTTP: 0\n",
+            )
+            step = run_watch.classify_bavastro_discovery(
+                step, root, discovery_path=root / "missing.csv"
+            )
+
+            self.assertEqual(step.status, "failed")
 
     def test_legacy_lifecycle_without_group_id_is_preserved_fail_closed(self) -> None:
         state = run_watch.AgentState(
