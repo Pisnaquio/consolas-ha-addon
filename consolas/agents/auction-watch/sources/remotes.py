@@ -558,7 +558,12 @@ def _safe_request_error(exc: Exception) -> str:
         return "error de conexión"
     if isinstance(exc, requests.HTTPError):
         response = exc.response
-        return f"HTTP {response.status_code}" if response is not None else "error HTTP"
+        if response is None:
+            return "error HTTP"
+        detail = f"HTTP {response.status_code}"
+        if response.headers.get("cf-mitigated", "").strip().lower() == "challenge":
+            detail += " (verificación de Cloudflare)"
+        return detail
     if isinstance(exc, ValueError):
         return _clean_text(exc)[:160] or "metadatos inválidos"
     return exc.__class__.__name__

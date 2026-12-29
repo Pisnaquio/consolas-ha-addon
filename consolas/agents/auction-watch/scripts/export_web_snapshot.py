@@ -15,6 +15,7 @@ AGENT_DIR = Path(__file__).resolve().parents[1]
 if str(AGENT_DIR) not in sys.path:
     sys.path.insert(0, str(AGENT_DIR))
 
+from run_issues import build_run_issues  # noqa: E402
 from runtime_paths import bootstrap_runtime, resolve_runtime_paths  # noqa: E402
 
 
@@ -24,14 +25,6 @@ DEFAULT_OUTPUT = RUNTIME_PATHS.root / "export" / "auction-watch.json"
 DEFAULT_DISMISSALS = RUNTIME_PATHS.dismissals_cache
 EXTRA_MATCHES_FILENAME = "consolas_extra_matches.csv"
 PUBLICATION_LIFECYCLE_VERSION = 1
-
-STEP_SOURCE_LABELS = {
-    "bavastro_discovery": "Bavastro",
-    "bavastro_matches": "Bavastro",
-    "castells_discovery": "Castells",
-    "castells_matches": "Castells",
-}
-
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Exporta snapshot web same-origin de auction-watch.")
@@ -377,97 +370,6 @@ def sort_matches(items: list[dict]) -> list[dict]:
         return (not bool(item.get("watchlist")), closing_rank, -(item.get("score") or 0), str(item.get("title") or "").lower())
 
     return sorted(items, key=key)
-
-
-def summarize_issue_detail(raw: str) -> str:
-    detail = str(raw or "").strip()
-    normalized = detail.lower()
-    if "connection reset by peer" in normalized:
-        return "El servidor cortó la conexión mientras se consultaban los lotes."
-    if "timed out" in normalized or "timeout" in normalized:
-        return "El servidor no respondió dentro del tiempo esperado."
-    if "connection refused" in normalized:
-        return "El servidor rechazó la conexión."
-    if detail:
-        return detail[:240] + ("…" if len(detail) > 240 else "")
-    return "La fuente no pudo completar la consulta."
-
-
-def summarize_unconfirmed_inventory(source: dict) -> str:
-    receipts = [item for item in source.get("receipts") or [] if isinstance(item, dict)]
-    incomplete = [
-        str(item.get("groupId") or "").strip()
-        for item in receipts
-        if str(item.get("status") or "").strip().lower() != "complete"
-    ]
-    if len(incomplete) == 1 and incomplete[0]:
-        return f"El remate {incomplete[0]} no confirmó todos sus lotes; el resto se procesó."
-    if incomplete:
-        return f"{len(incomplete)} remates no confirmaron todos sus lotes; el resto se procesó."
-    return "No se pudo confirmar el inventario completo de esta fuente."
-
-
-def build_run_issues(run_json: dict) -> list[dict[str, str]]:
-    issues: list[dict[str, str]] = []
-    reported_sources: set[str] = set()
-    extra_sources = (run_json.get("extra_sources") or {}).get("sources") or []
-
-    for source in extra_sources:
-        if not isinstance(source, dict):
-            continue
-        status = str(source.get("status") or "unknown").strip().lower()
-        source_id = str(source.get("source_id") or "").strip().lower()
-        if status == "success" and source.get("inventory_authoritative") is False:
-            # The runner already counts unproven coverage as a partial run;
-            # without this the banner says "partial" and names no source.
-            issues.append(
-                {
-                    "sourceId": source_id,
-                    "sourceLabel": str(source.get("label") or source_id or "Fuente externa"),
-                    "status": "partial",
-                    "summary": summarize_unconfirmed_inventory(source),
-                }
-            )
-            if source_id:
-                reported_sources.add(source_id)
-            continue
-        if status not in {"failed", "partial"}:
-            continue
-        errors = source.get("errors") or []
-        detail = next((str(item).strip() for item in errors if str(item).strip()), "")
-        issues.append(
-            {
-                "sourceId": source_id,
-                "sourceLabel": str(source.get("label") or source_id or "Fuente externa"),
-                "status": status,
-                "summary": summarize_issue_detail(detail),
-            }
-        )
-        if source_id:
-            reported_sources.add(source_id)
-
-    for step in run_json.get("steps") or []:
-        if not isinstance(step, dict) or str(step.get("status") or "").lower() != "failed":
-            continue
-        step_name = str(step.get("name") or "").strip()
-        source_id = step_name.split("_", 1)[0].lower()
-        if source_id in reported_sources or step_name == "extra_sources":
-            continue
-        source_label = STEP_SOURCE_LABELS.get(step_name, step_name.replace("_", " ").title())
-        exit_code = step.get("exit_code")
-        suffix = f" (código {exit_code})" if exit_code is not None else ""
-        issues.append(
-            {
-                "sourceId": source_id,
-                "sourceLabel": source_label,
-                "status": "failed",
-                "summary": f"La consulta de esta fuente no pudo completarse{suffix}.",
-            }
-        )
-        if source_id:
-            reported_sources.add(source_id)
-
-    return issues
 
 
 def source_health_from_steps(run_json: dict) -> dict[str, dict[str, object]]:

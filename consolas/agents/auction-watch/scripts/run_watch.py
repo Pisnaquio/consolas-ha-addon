@@ -42,6 +42,11 @@ AGENT_DIR = Path(__file__).resolve().parents[1]
 if str(AGENT_DIR) not in sys.path:
     sys.path.insert(0, str(AGENT_DIR))
 
+from run_issues import (  # noqa: E402
+    build_run_issues,
+    step_error_detail,
+    summarize_issue_sources,
+)
 from runtime_paths import bootstrap_runtime, resolve_runtime_paths  # noqa: E402
 
 
@@ -92,6 +97,9 @@ WEEKDAY_NAMES_ES = ["lun", "mar", "mie", "jue", "vie", "sab", "dom"]
 MONTH_NAMES_ES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
 
 
+MISSING_LOTS_NOTE = "Puede haber lotes de ahí que no aparezcan en este mail."
+
+
 @dataclass
 class StepResult:
     name: str
@@ -105,6 +113,7 @@ class StepResult:
     skipped_reason: str = ""
     inventory_authoritative: bool = False
     receipts: list[dict[str, object]] = field(default_factory=list)
+    detail: str = ""
 
 
 @dataclass
@@ -1944,6 +1953,18 @@ def overall_status(steps: list[StepResult]) -> str:
     return "success"
 
 
+def attach_step_error_details(steps: list[StepResult], run_dir: Path) -> None:
+    """Keep the reason a source script printed next to its status."""
+    for step in steps:
+        if step.status not in {"failed", "partial"}:
+            continue
+        step.detail = step_error_detail(
+            read_text(run_dir / step.stdout_path),
+            # A clean exit may still print warnings there; only a crash explains itself.
+            read_text(run_dir / step.stderr_path) if step.exit_code else "",
+        )
+
+
 def canonical_scan_status(status: object) -> str:
     """Normalize legacy runner values to the public scan-status contract."""
     normalized = str(status or "").strip().lower()
@@ -1995,13 +2016,17 @@ def apple_script_escape(value: str) -> str:
     return value.replace("\\", "\\\\").replace('"', '\\"')
 
 
-def build_notification_title(status: str, total_matches: int) -> str:
+def build_notification_title(
+    status: str,
+    total_matches: int,
+    issues: list[dict[str, str]] | None = None,
+) -> str:
     if status == "success":
         if total_matches > 0:
             return f"Auction Watch: {total_matches} matches"
         return "Auction Watch: sin matches"
     if status == "partial_failure":
-        return "Auction Watch: falla parcial"
+        return f"Auction Watch: {summarize_issue_sources(issues or []) or 'falla parcial'}"
     return "Auction Watch: corrida fallida"
 
 
@@ -2031,6 +2056,7 @@ def build_email_subject(
     status: str,
     total_matches: int,
     watch_hits: list[WatchHit],
+    issues: list[dict[str, str]] | None = None,
 ) -> str:
     if status == "success" and watch_hits:
         top_hit = watch_hits[0]
@@ -2039,7 +2065,14 @@ def build_email_subject(
         return f"{prefix} 📡 {total_matches} oportunidades activas"
     if status == "success":
         return f"{prefix} 😴 Sin matches activos"
+    if status == "partial_failure" and issues:
+        found = f" · {total_matches} oportunidades activas" if total_matches > 0 else ""
+        return f"{prefix} ⚠️ {summarize_issue_sources(issues)}{found}"
     return f"{prefix} ⚠️ {build_notification_title(status, total_matches)}"
+
+
+def build_issue_lines(issues: list[dict[str, str]] | None) -> list[str]:
+    return [f"{issue['sourceLabel']}: {issue['summary']}" for issue in issues or []]
 
 
 def build_email_body(
@@ -2051,14 +2084,17 @@ def build_email_body(
     watch_hits: list[WatchHit],
     *,
     app_base_url: str = "",
+    issues: list[dict[str, str]] | None = None,
 ) -> str:
     lines = [
         "AUCTION WATCH",
         "=============",
         "",
-        "PANORAMA",
-        "--------",
     ]
+    issue_lines = build_issue_lines(issues)
+    if issue_lines:
+        lines.extend(["QUÉ FALLÓ", "---------", *issue_lines, MISSING_LOTS_NOTE, ""])
+    lines.extend(["PANORAMA", "--------"])
 
     for _source_id, source_items in group_match_views(match_views):
         if not source_items:
@@ -2243,8 +2279,24 @@ def build_newsletter_html(
     *,
     hero_image_src: str = "",
     app_base_url: str = "",
+    issues: list[dict[str, str]] | None = None,
 ) -> str:
     total_matches = total_match_count(counts)
+    issues_block = ""
+    if issues:
+        issue_rows = "".join(
+            '<div style="padding-top:6px;">'
+            f'<strong>{html_escape(issue["sourceLabel"])}:</strong> {html_escape(issue["summary"])}</div>'
+            for issue in issues
+        )
+        issues_block = (
+            '<tr><td style="padding:16px 24px;background:#3d2f12;border-bottom:1px solid #6b5320;'
+            'font-family:Arial, Helvetica, sans-serif;font-size:14px;line-height:1.5;color:#ffe9b8;">'
+            '<div style="font-size:12px;text-transform:uppercase;letter-spacing:0.08em;">⚠️ Qué falló</div>'
+            f"{issue_rows}"
+            f'<div style="padding-top:8px;font-size:13px;color:#e3cd9a;">{html_escape(MISSING_LOTS_NOTE)}</div>'
+            "</td></tr>"
+        )
     extra_blocks: list[str] = []
     for closing_label, closing_items in group_match_views_by_closing_day(match_views):
         extra_blocks.append(
@@ -2293,6 +2345,7 @@ def build_newsletter_html(
                 <div style="padding-top:8px;font-family:Arial, Helvetica, sans-serif;font-size:13px;line-height:1.5;color:#d1e4f6;">Ordenadas por día de cierre. Cada card usa la misma imagen que ves en la web.</div>
               </td>
             </tr>
+            {issues_block}
             {opportunities_block}
             {empty_block}
           </table>
@@ -2323,6 +2376,7 @@ def build_mailapp_rich_paragraphs(
     watch_hits: list[WatchHit],
     *,
     app_base_url: str = "",
+    issues: list[dict[str, str]] | None = None,
 ) -> list[dict[str, object]]:
     accent = (44500, 20500, 4000)
     bronze = (39500, 17500, 3000)
@@ -2339,6 +2393,13 @@ def build_mailapp_rich_paragraphs(
         rich_paragraph("Remates con historia · oportunidades reales", size=12, color=bronze, font="Helvetica Neue"),
         rich_paragraph("────────────────────────────────────────", size=12, color=line, font="Helvetica Neue"),
     ]
+    issue_lines = build_issue_lines(issues)
+    if issue_lines:
+        paragraphs.append(rich_paragraph("⚠️ Qué falló", size=14, color=accent, font="Helvetica Neue"))
+        paragraphs.extend(
+            rich_paragraph(text, size=13, color=dark, font="Helvetica Neue")
+            for text in [*issue_lines, MISSING_LOTS_NOTE]
+        )
 
     if top_hit:
         paragraphs.extend(
@@ -2589,6 +2650,7 @@ def send_macos_notification(
     status: str,
     counts: dict[str, object],
     summary_path: Path,
+    issues: list[dict[str, str]] | None = None,
 ) -> NotificationResult:
     mode = config.get("AUCTION_WATCH_MACOS_NOTIFY", "disabled")
     total_matches = total_match_count(counts)
@@ -2596,7 +2658,7 @@ def send_macos_notification(
     if not notification_mode_enabled(mode, status, total_matches):
         return NotificationResult("macos", enabled=False, attempted=False, sent=False, detail=f"mode={mode}")
 
-    title = build_notification_title(status, total_matches)
+    title = build_notification_title(status, total_matches, issues)
     message = build_notification_message(status, counts, summary_path)
     subtitle = config.get("AUCTION_WATCH_MACOS_SUBTITLE", "Remates de Uruguay")
 
@@ -2977,6 +3039,7 @@ def prepare_email_delivery(
     match_views: list[MatchView],
     watch_hits: list[WatchHit],
     run_dir: Path,
+    issues: list[dict[str, str]] | None = None,
 ) -> dict[str, object]:
     mode = config.get("AUCTION_WATCH_EMAIL_MODE", "matches_or_failure")
     total_matches = total_match_count(counts)
@@ -2996,7 +3059,7 @@ def prepare_email_delivery(
     method = config.get("AUCTION_WATCH_EMAIL_METHOD", "smtp").strip().lower()
     app_base_url = email_link_base_url(config)
 
-    subject = build_email_subject(prefix, status, total_matches, watch_hits)
+    subject = build_email_subject(prefix, status, total_matches, watch_hits, issues)
     body = build_email_body(
         run_id,
         status,
@@ -3005,6 +3068,7 @@ def prepare_email_delivery(
         match_views,
         watch_hits,
         app_base_url=app_base_url,
+        issues=issues,
     )
     rich_paragraphs = build_mailapp_rich_paragraphs(
         run_id,
@@ -3014,6 +3078,7 @@ def prepare_email_delivery(
         match_views,
         watch_hits,
         app_base_url=app_base_url,
+        issues=issues,
     )
     attachment_specs = download_watch_images(run_dir, watch_hits) if method == "mailapp" else []
     html_match_views = resolve_mail_image_urls(match_views) if method in {"smtp", "sendmail"} else match_views
@@ -3030,6 +3095,7 @@ def prepare_email_delivery(
         watch_hits,
         hero_image_src=f"cid:{hero_cid}" if hero_cid else "",
         app_base_url=app_base_url,
+        issues=issues,
     )
     preview_image_src = hero_preview_src
     if not preview_image_src and watch_hits:
@@ -3041,6 +3107,7 @@ def prepare_email_delivery(
         watch_hits,
         hero_image_src=preview_image_src,
         app_base_url=app_base_url,
+        issues=issues,
     )
     write_newsletter_preview(run_dir / "newsletter-preview.html", preview_html)
 
@@ -4300,6 +4367,16 @@ def prepare_canonical_email_delivery(
     counts["detected_matches"] = detected
     counts["dismissed_matches"] = max(0, detected - len(match_views))
 
+    raw_issues = source.get("issues")
+    issues = [
+        {
+            key: str(item.get(key) or "")
+            for key in ("sourceId", "sourceLabel", "status", "summary")
+        }
+        for item in (raw_issues if isinstance(raw_issues, list) else [])
+        if isinstance(item, dict)
+    ]
+
     summary_path = Path(str(source.get("summaryPath") or run_dir / "summary.md"))
     try:
         summary_path.resolve().relative_to(run_dir.resolve())
@@ -4314,6 +4391,7 @@ def prepare_canonical_email_delivery(
         match_views,
         watch_hits,
         run_dir,
+        issues,
     )
 
 
@@ -5175,6 +5253,10 @@ def run_scan(args: argparse.Namespace) -> int:
     finished_at = now_iso()
     steps = [bavastro_discovery, bavastro_matches, castells_discovery, castells_matches, extra_sources]
     status = overall_status(steps)
+    attach_step_error_details(steps, run_dir)
+    issues = build_run_issues(
+        {"steps": [asdict(step) for step in steps], "extra_sources": extra_status_payload}
+    )
 
     summary_path = run_dir / "summary.md"
     metadata_path = run_dir / "run.json"
@@ -5200,6 +5282,7 @@ def run_scan(args: argparse.Namespace) -> int:
             watch_hits,
             hero_image_src=preview_image_src,
             app_base_url=email_link_base_url(delivery_config),
+            issues=issues,
         ),
     )
 
@@ -5236,7 +5319,9 @@ def run_scan(args: argparse.Namespace) -> int:
     schedule_slots = sorted(
         {item.strip() for item in str(args.schedule_slots or "").split(",") if item.strip()}
     )
-    macos_result = send_macos_notification(notification_config, status, counts, summary_path)
+    macos_result = send_macos_notification(
+        notification_config, status, counts, summary_path, issues
+    )
     prepared_email = prepare_email_delivery(
         delivery_config,
         status,
@@ -5246,6 +5331,7 @@ def run_scan(args: argparse.Namespace) -> int:
         match_views,
         watch_hits,
         run_dir,
+        issues,
     )
     run_metadata = {
         "run_id": run_id,
@@ -5332,6 +5418,7 @@ def run_scan(args: argparse.Namespace) -> int:
             "summaryPath": str(summary_path),
             "matchViews": [asdict(item) for item in all_match_views],
             "watchHits": [asdict(item) for item in all_watch_hits],
+            "issues": issues,
         },
     }
     write_json(run_dir / DELIVERY_MANIFEST_FILENAME, delivery_manifest)

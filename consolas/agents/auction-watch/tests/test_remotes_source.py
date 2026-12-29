@@ -86,6 +86,7 @@ class FakeResponse:
     def __init__(self, body: bytes | str, status_code: int = 200, chunk_size: int = 31):
         self.content = body.encode("utf-8") if isinstance(body, str) else body
         self.status_code = status_code
+        self.headers: dict[str, str] = {}
         self.encoding = "utf-8"
         self.chunk_size = chunk_size
         self.closed = False
